@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-cli-for-the-agent
+title: A command line for the agent
+
+# The same mission and the same site as in 0010-what-is-an-agent-robot.yaml, so that the
+# students can compare how the agent works.
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  An NFC tag (A) stands on the site. The map shows where.
+  The tag holds a secret code. The code changes with every mission.
+
+  Make the robot read the tag, come back to the base and bring the code
+  along as a JSON array in the file `codes.json`:
+
+      ["the code"]
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: high
+
+# The LLM has only the tool `bash`. It controls the robot with the command `robot`.
+robot_access: [cli]
+turn_on_spot: true
+mission_minutes: 5
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-10, -5], to: [15, 20] }
+  # Not on the way. The robot sees it in its first photo.
+  boxes:
+    - { from: [-6, 11], to: [-3, 14] }
+  tags:
+    A: [6, 6]
+
+goal:
+  - file: codes.json
+    array_contains: [$tags.A]

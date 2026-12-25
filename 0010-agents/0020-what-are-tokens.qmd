@@ -36,14 +36,21 @@ down its five numbers, because you'll need them at the end of this chapter.
 
 ## Words in pieces {#sec-tokens-pieces}
 
-An LLM doesn't read a text letter by letter or word by word. Before it gets a text, a program cuts the text
-into pieces, and these pieces are the **tokens**. A token can be a word, a part of a word, or
-a single character such as a period.
+An LLM doesn't read a text letter by letter or word by word. Before it gets a text, a program
+cuts the text into pieces, and these pieces are the **tokens**. A token can be a word, a part
+of a word, or a single character such as a period.
 
-![The same sentence in two languages, cut for the LLM GPT-4o.](images/what-are-tokens-cut.svg){width=640 fig-alt="The English sentence The robot drives to the blue sign is cut into 8 tokens, one for each word and one for the period. The German sentence Der Roboter fährt zum blauen Schild is cut into 9 tokens, because Roboter and blauen are cut into two pieces each."}
+![The same sentence in two languages, cut for the newer GPT models from OpenAI.](images/what-are-tokens-cut.svg){width=640 fig-alt="The English sentence The robot drives to the blue sign is cut into 8 tokens, one for each word and one for the period. The German sentence Der Roboter fährt zum blauen Schild is cut into 9 tokens, because Roboter and blauen are cut into two pieces each."}
 
 Short, common words are often one token. The German words *Roboter* and *blauen* were cut
 into two pieces each. Other LLMs may cut the same sentences in a different way.
+
+A program that cuts texts into tokens is called a **tokenizer**. OpenAI has one on a web page
+where you can try it with your own texts:
+[developers.openai.com/api/docs/tokenizer](https://developers.openai.com/api/docs/tokenizer).
+Type something into the box, and the tokens appear below it in different colors. Start with
+your name and a long German word. Then write the same sentence in English and in German, and
+compare the number of tokens.
 
 ## [2]{.mark-todo} Ask the tutor {#sec-tokens-tutor .unnumbered}
 

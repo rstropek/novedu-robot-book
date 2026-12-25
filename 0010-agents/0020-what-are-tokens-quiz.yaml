@@ -122,7 +122,7 @@ questions:
   - id: cached-tokens
     title: "From the cache"
     question: |
-      A mission had 29,131 input tokens, and 28,163 of them came from the
+      A mission had 35,240 input tokens, and 33,250 of them came from the
       cache. What does that mean, and why is it good?
     evaluation: |
       Expected: the LLM had already processed this part in an earlier request,

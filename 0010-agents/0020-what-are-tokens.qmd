@@ -17,19 +17,19 @@ one, and what cached tokens are. If that's easy for you, go straight to the
 Here are the results of two missions from the chapter *What is an agent?* In the first one,
 the robot only took a photo and came back:
 
-![The mission with the photo.](images/what-are-tokens-small.png){width=430 fig-alt="The result box of a mission that failed. Below the text are five numbers: Tokens 6,480, Input 6,233, Input from cache 5,529, Output 247, Model calls 4."}
+![The mission with the photo.](images/what-are-tokens-small.png){width=430 fig-alt="The result box of a mission that failed. Below the text are five numbers: Tokens 6,421, Input 6,224, Input from cache 5,521, Output 197, Tool calls 3."}
 
 In the second one, the robot read the tag and brought back the code:
 
-![The mission with the code.](images/what-are-tokens-solved.png){width=430 fig-alt="The result box of a mission that succeeded. Below the text are five numbers: Tokens 30,173, Input 29,131, Input from cache 28,163, Output 1,042, Model calls 17."}
+![The mission with the code.](images/what-are-tokens-solved.png){width=430 fig-alt="The result box of a mission that succeeded. Below the text are five numbers: Tokens 36,464, Input 35,240, Input from cache 33,250, Output 1,224, Tool calls 22."}
 
-**Input** is what the LLM read, and **Output** is what it wrote. **Model calls** says how
-often the agent sent a request to the LLM.
+**Input** is what the LLM read, and **Output** is what it wrote. **Tool calls** says how
+many orders the LLM gave to the agent. You know them from the agent panel.
 
 Look at the first mission again. Its prompt was *"Drive 3 metres forward. Take a photo and
 tell me what you see. Then come back to the base."* These are only 19 words, but the LLM
-read 6,233 tokens. Where do all the other tokens come from? And why did the second mission
-need almost five times as many?
+read 6,224 tokens. Where do all the other tokens come from? And why did the second mission
+need more than five times as many?
 
 Open the activity *What is an agent?* again and start a mission with your best prompt. Write
 down its five numbers, because you'll need them at the end of this chapter.

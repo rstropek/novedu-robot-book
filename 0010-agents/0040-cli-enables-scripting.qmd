@@ -169,7 +169,7 @@ correction. Then test again.
 Now start the mission. Your prompt can be very short, but remember that the LLM has forgotten
 everything about the script. What does it have to know so that it can run the right file?
 
-![The whole mission with one tool call.](images/cli-enables-scripting-mission.png){width=400 fig-alt="A part of the agent panel. A single command runs the script codes.sh. Below it are the results of the drives and turns, three messages that an NFC tag is in reach, and a green box with Mission 1 succeeded."}
+![The whole mission with one tool call.](images/cli-enables-scripting-mission.png){width=400 fig-alt="A part of the agent panel. A single command runs the script codes.sh. Below it are the results of the drives and turns, three messages that an NFC tag is in reach, and a green box with Mission 1 succeeded. The box says that the mission had one tool call."}
 
 ::: {.hint title="The agent can't correct the script"}
 Click **New conversation** and ask for the script again. Don't forget to say that it should be
@@ -194,9 +194,10 @@ use a CLI when its tools worked fine?
 With tools like `drive` and `turn`, the LLM has to decide about every step. After each step it
 gets the result, reads the whole conversation again, and orders the next step. Commands can
 do more, because you can combine them in a script. The script `codes.sh` is a new, bigger
-command that reads three tags. The LLM has to start it only once, so the mission often needs
-only two model calls: one to run the script, and one to read the result. Fewer model calls
-mean fewer tokens and lower costs.
+command that reads three tags. The LLM has to start it only once, so the whole mission often needs
+just one tool call. Without the script, it takes six or more. With fewer tool calls, the LLM
+reads the conversation less often, so the mission needs fewer tokens and costs less. The
+mission in the picture needed 1,559 tokens. Without a script, it often needs more than 7,000.
 
 The script also has a weak side. It always drives the same square, even if somebody puts a
 container in the way. The LLM can look at a photo and find another way. So use a script for
@@ -210,7 +211,7 @@ they run scripts that people have prepared for them.
 - Your triangle has corners of 60 degrees, but the robot turns 120 degrees. Walk along a
   triangle on the floor and find out why.
 - Solve the mission without a script. Write a prompt with the positions of the three tags, and
-  compare the number of model calls with your mission from this chapter.
+  compare the number of tool calls with your mission from this chapter.
 - Write a script `look.sh` with vim that takes a photo in all four directions without moving
   the robot. The option `--angle` of `robot photo` helps you.
 

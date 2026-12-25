@@ -83,7 +83,7 @@ questions:
           it's good because it costs less
       - expect: incorrect
         answer: |
-          It means that the robot saved 28,163 photos.
+          It means that the robot saved 33,250 photos.
 
   - question: same-beginning
     answers:

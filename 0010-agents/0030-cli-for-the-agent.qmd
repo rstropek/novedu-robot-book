@@ -115,7 +115,7 @@ tools anymore. Read the tool calls while the robot is on its way.
 In this picture, the LLM got the small prompt from that chapter again: drive 3 metres
 forward, take a photo, and come back. You can compare it with your own mission.
 
-![The agent uses the same commands as you.](images/cli-for-the-agent-tool-calls.png){width=350 fig-alt="A part of the agent panel. A marks the command robot --help with its answer, B the command robot drive 3 && robot photo, C the answers of the two commands, and D the photo of the site with a red container."}
+![The agent uses the same commands as you.](images/cli-for-the-agent-tool-calls.png){width=310 fig-alt="A part of the agent panel. A marks the command robot --help with its answer, B the command robot drive 3 && robot photo, C the answers of the two commands, and D the photo of the site with a red container."}
 
 - [A]{.mark-given} The dollar sign means that the agent ran a command. The LLM didn't know
   what `robot` can do, so it asked for help, just like you.
@@ -157,19 +157,19 @@ before they run one.
 ## Look back {#sec-cli-back}
 
 In the chapter *What are tokens?* you wrote down five numbers of a mission. Compare them with
-the numbers of the mission you've just solved. This mission often needs fewer model calls,
+the numbers of the mission you've just solved. This mission often needs fewer tool calls,
 because the LLM can put several commands into one tool call. It isn't like that every time,
 because the LLM may also decide to go in many small steps.
 
 Maybe you're asking yourself why an agent should use a CLI when the tools worked fine. Fewer
-model calls are one reason. The next chapter shows a bigger one.
+tool calls are one reason. The next chapter shows a bigger one.
 
 ## Make it yours {#sec-cli-yours}
 
 - Start the mission again with the same prompt. The LLM asks for help again, although it has
   read the list a few minutes ago. Can you explain why?
 - Write into your prompt which `robot` commands the LLM needs for the mission, and start it
-  once more. Does the LLM still ask for help? What happens to the number of model calls?
+  once more. Does the LLM still ask for help? What happens to the number of tool calls?
 - Send the robot to the red container by hand and take a photo of it from close up. Measure
   the distance before you drive, so that the robot doesn't bump into it.
 

@@ -1,0 +1,53 @@
+/* Small custom tweaks for the website (HTML) output only.
+   The PDF ignores this file — style the PDF via LaTeX options in _quarto.yml. */
+
+/* Give code blocks a touch more breathing room. */
+pre.sourceCode {
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* Make the SVG figure sit nicely centered with a little margin. */
+figure img {
+  display: block;
+  margin: 0.5rem auto;
+}
+
+/* Phones: inline code wraps instead of running out of the page, and the link
+   icon behind a heading, which only shows on hover, takes no space. */
+main :not(pre) > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+  .anchorjs-link {
+    display: none;
+  }
+
+  main table code {
+    font-size: 0.7rem;
+  }
+
+  main table {
+    font-size: 0.85rem;
+  }
+
+  main table :is(td, th) {
+    padding: 0.3rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+/* Prompts to copy and terminal output (```text): a box, and long lines wrap. */
+pre.text {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  background: rgba(233, 236, 239, 0.65);
+  white-space: pre-wrap;
+}
+
+pre.text code {
+  white-space: pre-wrap;
+}

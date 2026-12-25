@@ -1,0 +1,44 @@
+# Meet the robot {.unnumbered}
+
+In this book you send a robot out to collect secret codes. The codes are stored on small
+tags that stand on a sandy site, and the robot has to bring them back to its base.
+The robot and the site are simulated in your browser, but the AI that controls the robot
+is a real one.
+
+An **AI agent** sits inside the robot. That's a language model that can run commands, and
+this one has commands for driving and for taking photos. During a mission you can't steer
+the robot yourself. You write a message to the agent before it leaves, and the agent
+decides what to do based on that message.
+
+![A photo that the robot took on its way across the site.](images/photo-capsule.jpg){width=560 fig-alt="A sandy site under a blue sky. In the middle stands a gray and white space capsule with the word Novedu, to the left a red container, to the right a blue one."}
+
+## Prepare at the base {#sec-intro-base}
+
+While the robot is at its base, you can chat with the agent as long as you like. Ask it
+what the robot can do, or let it write a small script that will help on the mission.
+After a failed mission, ask it to help you find out what went wrong. You can also drive
+the robot around yourself to try something out.
+
+## Start a mission {#sec-intro-mission}
+
+When you start a mission, the agent works alone. You can watch it, but you can't send it
+another message until the mission is over. A mission ends when the robot is back at its
+base or when the time is up. Novedu then checks whether the robot brought back the right
+files.
+
+![A mission in progress. The student's message is at the top, the agent's work is below it, and the map shows where the robot is.](images/mission.png){fig-alt="Two panels. On the left, the agent's log with the message of the student, the tool call drive with 14 metres, and a photo of the space capsule. On the right, a map with the base, the path of the robot, and three tags named A, B, and C."}
+
+Every mission begins at the base, at position `0, 0`. If you drove the robot somewhere
+else before, Novedu puts it back first.
+
+The agent also forgets everything you talked about at the base. When the mission starts,
+it knows the message you start it with, and it can open the files on the robot. If
+something from your chat is important for the mission, it has to be in one of those two
+places.
+
+## What you practice {#sec-intro-practice}
+
+You learn to give an AI agent instructions that work even when you can't step in and
+explain what you meant. Your first attempts will often fail, and then you read what the
+agent did and improve your message. You don't need to know how to program for the first
+exercise.

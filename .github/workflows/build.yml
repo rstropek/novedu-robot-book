@@ -1,0 +1,84 @@
+# Renders the book on every push and pull request. The PDF and the zipped website are
+# kept as artifacts of the run.
+name: Build book
+
+on:
+  push:
+    branches: [main]
+    # Changes to these never alter the rendered book, so they must not burn a
+    # CI run. Keep this list in sync when new non-book assets are added.
+    paths-ignore:
+      - '.agents/**'          # Claude Code skills / agent config
+      - '.claude'             # symlink to .agents
+      - '**/*-robot.yaml'     # read by Novedu, not by the book
+      - 'robot-activities.yaml'
+      - '**/*.md'             # notes/READMEs — book chapters are .qmd
+      - '.gitignore'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '.agents/**'
+      - '.claude'
+      - '**/*-robot.yaml'     # read by Novedu, not by the book
+      - 'robot-activities.yaml'
+      - '**/*.md'
+      - '.gitignore'
+  workflow_dispatch:
+
+# A newer push to the same branch makes an in-flight build obsolete.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      # Quarto turns .svg pictures into PDF for the LaTeX pass with rsvg-convert,
+      # which is not preinstalled.
+      - name: Install rsvg-convert (SVG -> PDF for the LaTeX pass)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+
+      # Pin the Quarto version so CI output matches what we render locally.
+      # Bump this deliberately, not implicitly.
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.6.40
+          tinytex: true
+        # Quarto asks the GitHub API for the latest TinyTeX release. Without a
+        # login that request sometimes fails with a 403 on shared runners.
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # One render produces both formats. Quarto pulls any missing LaTeX
+      # packages (qrcode, koma-script, ...) into TinyTeX on demand.
+      - name: Render book (HTML + PDF)
+        run: quarto render
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: robot-book-pdf
+          path: _output/book.pdf
+          if-no-files-found: error
+
+      - name: Zip website
+        run: |
+          cd _output
+          zip -r ../robot-book-website.zip . -x '*.DS_Store'
+
+      - name: Upload website zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: robot-book-website
+          path: robot-book-website.zip
+          if-no-files-found: error

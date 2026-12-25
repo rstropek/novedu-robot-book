@@ -1,0 +1,34 @@
+# For teachers {.unnumbered}
+
+The robot activity teaches students to write instructions for an AI agent. This chapter
+explains why it uses a robot for that and how the exercises are built.
+
+## Why a robot
+
+When students write a weak prompt in a chat window, they often get an answer that sounds
+fine, and they don't notice what was missing. With the robot they do notice, because it
+ends up in the wrong place or comes back without the file. They can see that for
+themselves and don't need a teacher or an AI to grade the result.
+
+The agent gets no hidden instructions that help with the task. If the students don't tell
+it anything, the robot stays at the base. So when a mission goes wrong, they can look for
+the reason in their own message and change it.
+
+A failed mission costs a few minutes at most. Students can try an idea, read in the log
+what the agent did with it, and start again several times in one lesson.
+
+## How the exercises are built
+
+The introduction only explains what students need for their first mission. They learn
+everything else in the exercise where they need it for the first time. In the first
+exercise, a single well-written message is enough. Each later exercise adds one new idea.
+
+| Students work on | In the activity they |
+|---|---|
+| Precise language | write a message that works without a follow-up question |
+| Taking another point of view | find out what the agent can't know |
+| Debugging | trace a failure in the log back to its cause |
+| Judging AI critically | compare what the agent reports with what the check says |
+| Dividing up work | decide what the model does and what a script does |
+
+: What students learn and where they practice it {tbl-colwidths="[40,60]"}

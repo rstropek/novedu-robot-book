@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/registry/registry-yaml.schema.json
+# Activity registry for the robot book.
+#
+# Every Novedu activity a chapter links to is listed here under a stable KEY.
+# The chapters use that key, never a code:
+#
+#     {{< robot first-words title="First words" >}}
+#
+# Create the codes and the lock file with:
+#
+#     npx @novedu/cli@latest codes sync robot-activities.yaml
+#
+# Commit this file and robot-activities.lock.yaml. The codes live on Novedu's PROD
+# environment (app.novedu.at, the CLI default): never sync this registry against DEV.
+
+# Novedu reads the activities from this repository, so push a change before you sync.
+base-url: "https://raw.githubusercontent.com/rstropek/novedu-robot-book/refs/heads/main/"
+
+activities:
+  robots:
+    first-words:
+      file: 0010-agents/0010-first-words-robot.yaml
+      note: "Robot book: First words (0010), GitHub-hosted"

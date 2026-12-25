@@ -1,0 +1,21 @@
+/* Styling for exercises in rounds, HTML output only. The two colors match the
+   annotated pictures (scripts/exercise-pictures/). */
+.mark-given,
+.mark-todo {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.35em;
+  text-align: center;
+  color: #fff;
+  font: 700 0.85em/1.6 system-ui, sans-serif;
+}
+
+.mark-given {
+  background: #1f5fa8;
+  border-radius: 4px;
+}
+
+.mark-todo {
+  background: #c2410c;
+  border-radius: 1em;
+}

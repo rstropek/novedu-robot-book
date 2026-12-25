@@ -1,0 +1,22 @@
+/* Styling for {{< robot >}} boxes, HTML output only. */
+
+
+.robot-cta p {
+  margin: 0;
+}
+
+.robot-cta a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.4rem;
+  background: var(--bs-primary, #2780e3);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.robot-cta a:hover,
+.robot-cta a:focus {
+  filter: brightness(1.08);
+  text-decoration: none;
+}

@@ -1,0 +1,97 @@
+# A Quarto book with the same setup as Creative Coding 2 (ddp-ts-oop-course):
+# `quarto render` makes an HTML book and one PDF in _output/.
+
+project:
+  type: book
+  output-dir: _output
+
+book:
+  title: "Mission: Prompt"
+  subtitle: "Five exercises with an AI agent in a robot"
+  author: "Rainer Stropek"
+  date: 2026-12-24
+  output-file: book     # _output/book.pdf
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "Agents and tools"
+      chapters:
+        - 0010-agents/0010-first-words.qmd
+    - for-teachers.qmd     # always last
+  page-footer:
+    left: "© 2026 Rainer Stropek"
+    right: "Made with [Quarto](https://quarto.org)"
+
+# Base URL of Novedu. The `robot` shortcode turns an activity code into a link
+# (<base>/<code>). This is Novedu's PROD environment; the codes exist only there.
+novedu-base-url: "https://app.novedu.at"
+
+# The generated key -> code map for every Novedu activity this book links to.
+# robot-activities.yaml is hand-written, the lock file comes from
+# `novedu-cli codes sync robot-activities.yaml`. Both are committed.
+metadata-files:
+  - robot-activities.lock.yaml
+
+filters:
+  - rounds      # badges and `::: {.hint}` divs
+
+# --- Output formats --------------------------------------------------------
+format:
+  html:
+    theme: cosmo         # one of Quarto's built-in Bootstrap themes
+    css: styles.css      # our small custom stylesheet
+    code-copy: true      # "copy" button on code blocks
+    code-overflow: wrap
+    smooth-scroll: true
+    link-external-newwindow: true  # external links open in a new tab
+    link-external-icon: true       # + a small "leaves the site" icon
+
+  pdf:
+    # A book uses a *chapter*-aware class. scrreprt (KOMA report) gives each
+    # top-level chapter its own page without the heavier front-matter of a
+    # full scrbook — a good fit for course handouts.
+    documentclass: scrreprt
+    papersize: a4
+    # The handout gets printed and handed out, so it is laid out for paper:
+    # 10pt body text with 1.1 leading on a page with narrow margins. Every
+    # further page saving comes from `pdf-compact.tex` (see include-in-header
+    # below), which trims whitespace and never the text.
+    fontsize: 10pt
+    linestretch: 1.1          # a touch more leading -> easier to read
+    geometry:
+      # A4 with narrow margins. Top and bottom are tighter than the sides:
+      # nothing is printed in them except the page number, which sits in the
+      # bottom margin (`footskip` is its distance below the last text line).
+      - top=18mm
+      - bottom=20mm
+      - left=20mm
+      - right=20mm
+      - footskip=11mm
+    toc-depth: 1              # TOC shows parts + chapters only, not `##` sections
+    number-sections: true
+    colorlinks: true          # clickable, colored links (not ugly boxed ones)
+    linkcolor: tsblue         # internal links / TOC  (defined below)
+    urlcolor: tsblue          # external URLs
+    highlight-style: github   # nicer, lighter code coloring than the default
+    code-block-bg: true       # subtle grey background behind code blocks
+    # A custom hex colour must be *defined* before xcolor can use it by name.
+    # The second entry, pdf-compact.tex, holds the print layout (spacing around
+    # headings, lists, code blocks, callouts and figures) — see that file.
+    include-in-header:
+      - text: |
+          \definecolor{tsblue}{HTML}{3178C6}
+          % Number parts 1, 2, ... and chapters within their part (1.1, 1.2, ...).
+          \renewcommand*{\thepart}{\arabic{part}}
+          \counterwithin{chapter}{part}
+          % Don't bold chapter entries in the table of contents (KOMA bolds them
+          % by default). With many top-level parts, a lighter TOC reads better.
+          \setkomafont{chapterentry}{\normalfont}
+          % Chapter entries in the TOC:
+          %   numwidth   - KOMA reserves only 1.5em for the number, too narrow
+          %                once a part has ten or more chapters ("1.10" then
+          %                runs into the title). Widen it for two-digit numbers.
+          %   beforeskip - KOMA adds ~1em above every chapter entry, which makes
+          %                a chapter list read as loose, disconnected rows. Drop
+          %                it so a part's chapters form one compact block.
+          \DeclareTOCStyleEntry[numwidth=3em,beforeskip=0pt]{tocline}{chapter}
+      - file: pdf-compact.tex

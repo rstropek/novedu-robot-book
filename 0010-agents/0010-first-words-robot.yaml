@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-first-words
+title: First words
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  An NFC tag (A) stands on the site. The map shows where.
+  The tag holds a secret code. The code changes with every mission.
+
+  Make the robot read the tag, come back to the base and bring the code
+  along as a JSON array in the file `codes.json`:
+
+      ["the code"]
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: low
+
+robot_access: [cli]
+turn_on_spot: true
+mission_minutes: 5
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-10, -5], to: [15, 20] }
+  # Not on the way. The robot sees it in its first photo.
+  boxes:
+    - { from: [-6, 11], to: [-3, 14] }
+  tags:
+    A: [0, 8]
+
+goal:
+  - file: codes.json
+    array_contains: [$tags.A]

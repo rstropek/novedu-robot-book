@@ -4,7 +4,8 @@
 # Every Novedu activity a chapter links to is listed here under a stable KEY.
 # The chapters use that key, never a code:
 #
-#     {{< robot first-words title="First words" >}}
+#     {{< robot robot-what-is-an-agent title="What is an agent?" >}}
+#     {{< quiz what-is-an-agent title="What is an agent?" >}}
 #
 # Create the codes and the lock file with:
 #
@@ -18,6 +19,12 @@ base-url: "https://raw.githubusercontent.com/rstropek/novedu-robot-book/refs/hea
 
 activities:
   robots:
-    first-words:
-      file: 0010-agents/0010-first-words-robot.yaml
-      note: "Robot book: First words (0010), GitHub-hosted"
+    robot-what-is-an-agent:
+      file: 0010-agents/0010-what-is-an-agent-robot.yaml
+      note: "Robot book: What is an agent? (0010), GitHub-hosted"
+
+  # One quiz per chapter, keyed by the chapter's name.
+  quizzes:
+    what-is-an-agent:
+      file: 0010-agents/0010-what-is-an-agent-quiz.yaml
+      note: "Robot book: quiz What is an agent? (0010), GitHub-hosted"

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
-id: robot-first-words
-title: First words
+id: robot-what-is-an-agent
+title: What is an agent?
 
 # Becomes the file MISSION.md on the robot.
 mission: |
@@ -14,9 +14,10 @@ mission: |
 
 llm:
   model: openai/gpt-6-luna
-  reasoning: low
+  reasoning: high
 
-robot_access: [cli]
+# The LLM gets one tool for each part of the robot. It always has `bash` for the files.
+robot_access: [tools]
 turn_on_spot: true
 mission_minutes: 5
 
@@ -27,7 +28,7 @@ world:
   boxes:
     - { from: [-6, 11], to: [-3, 14] }
   tags:
-    A: [0, 8]
+    A: [6, 6]
 
 goal:
   - file: codes.json

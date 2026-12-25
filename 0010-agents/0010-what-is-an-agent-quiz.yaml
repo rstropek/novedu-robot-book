@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/quizzes/quiz-yaml.schema.json
+# Quiz for the book chapter "What is an agent?"
+# (0010-agents/0010-what-is-an-agent.qmd).
+
+id: what-is-an-agent-quiz
+name: "Quiz: What is an agent?"
+title: "Check your understanding: what is an agent?"
+description: |
+  Five short questions about the chapter *What is an agent?* Answer in your
+  own words. There are no answer options to pick from, and this quiz is
+  anonymous: it's here for you, so you can see what you already understand
+  and what you should read again. One or two sentences are enough for most
+  answers, and answering in German is fine too.
+
+llm:
+  model: openai/gpt-6-luna
+  provider: OpenRouter
+  reasoning: medium
+
+fragment_files:
+  - id: shared
+    url: "../robot-quiz-fragments.yaml"
+instructions: |
+  {{fragment "shared.quiz_context"}}
+
+discussion:
+  instructions: |
+    {{fragment "shared.discussion_frame"
+      example="drive(metres: 3)"
+      scope="after the first chapter of the robot book"
+      knows=(array
+        "a prompt is the text you give to an AI"
+        "the LLM runs in a data center, reads the prompt, makes the plan, and decides about each step, but it can only read and write"
+        "the agent is a program on the robot: it tells the LLM which tools it has, carries out tool calls, and sends the results back"
+        "the tools `drive`, `turn`, `photo`, `distance`, `gps`, `compass`, `nfc_read`, and `status`, and `bash` for files"
+        "actuators move or change something, sensors measure something"
+        "`MISSION.md` describes the mission, and the LLM knows about it only when the prompt mentions it"
+        "a coding agent runs on your own computer, and its tools open and change files there")
+      not_yet=(array
+        "tokens, context windows, and caching"
+        "the `robot` command line, shell scripts, and vim"
+        "the file `AGENTS.md`"
+        "how a language model works inside, MCP, or agent frameworks")}}
+
+questions:
+  - id: who-takes-the-photo
+    title: "Who takes the photo?"
+    question: |
+      The robot stands on the site. The LLM wants to know what is in front of
+      the robot. Why can't the LLM take a photo itself, and who takes it
+      instead?
+    evaluation: |
+      Expected: the LLM runs in a data center far away from the robot and can
+      only read and write, so it cannot reach the camera; the agent, the
+      program on the robot, takes the photo and sends it back.
+      Required: (1) the LLM is not on the robot, or can only read and write
+      (either reason is enough); (2) the agent takes the photo.
+      Partial: exactly one of the two aspects.
+      Incorrect: says the LLM runs on the robot and uses the camera itself.
+
+  - id: empty-prompt
+    title: "The robot that stands still"
+    question: |
+      The file `MISSION.md` on the robot describes the mission. Lena leaves
+      the message box empty and starts the mission. Does the robot solve the
+      mission? Explain why or why not.
+    evaluation: |
+      Expected: no, the robot stays where it is, because Lena gave no prompt
+      that tells the AI to do something, for example to read `MISSION.md`.
+      Required: (1) no, the robot does not solve the mission or does not
+      move; (2) the reason: there is no prompt or instruction, or nobody told
+      the AI about the file.
+      Partial: only (1), without a correct reason.
+      Incorrect: says the agent finds and follows `MISSION.md` on its own.
+
+  - id: read-a-tool-call
+    title: "Read a tool call"
+    question: |
+      You see this in the agent panel:
+
+      ```text
+      drive(metres: 5)
+      {"result":"bump","driven":1.8,"side":"front"}
+      ```
+
+      What was the order, and what really happened?
+    evaluation: |
+      Expected: the order was to drive 5 metres; the robot bumped into
+      something with its front after 1.8 metres.
+      Required: (1) the order was to drive 5 metres; (2) the robot hit
+      something or was stopped by an obstacle, so it drove only 1.8 metres.
+      The value 1.8 may be missing if the answer says that it did not get the
+      whole way.
+      Partial: exactly one of the two aspects.
+      Incorrect: says the robot drove 5 metres.
+
+  - id: sensor-or-actuator
+    title: "Sensor or actuator?"
+    question: |
+      The robot has wheels and a compass. Which of the two is a sensor, and
+      which is an actuator? Explain the difference.
+    evaluation: |
+      Expected: the compass is a sensor, because it measures something (the
+      direction); the wheels are an actuator, because they move the robot.
+      Required: (1) compass = sensor and wheels = actuator; (2) the
+      difference: a sensor measures or notices something, an actuator moves or
+      changes something.
+      Partial: the assignment is right but the difference is missing or
+      explains only one of the two.
+      Incorrect: the two are swapped.
+
+  - id: coding-agent
+    title: "An agent on your computer"
+    question: |
+      You ask a coding agent on your computer to correct a spelling mistake
+      in the file `index.html`. What is the job of the LLM, and what is the
+      job of the agent?
+    evaluation: |
+      Expected: the LLM decides what to change; the agent on the computer
+      opens the file, changes it with its tools, and reports back.
+      Required: (1) the LLM thinks, plans, finds the mistake, or decides what
+      should be done; (2) the agent works with the file on the computer
+      (opens, reads, or changes it).
+      Partial: exactly one of the two aspects.
+      Incorrect: says the LLM changes the file itself, or that the agent does
+      the thinking and the LLM only carries it out.

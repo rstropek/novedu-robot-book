@@ -11,6 +11,8 @@ on:
       - '.agents/**'          # Claude Code skills / agent config
       - '.claude'             # symlink to .agents
       - '**/*-robot.yaml'     # read by Novedu, not by the book
+      - '**/*-quiz*.yaml'
+      - 'robot-quiz-fragments.yaml'
       - 'robot-activities.yaml'
       - '**/*.md'             # notes/READMEs — book chapters are .qmd
       - '.gitignore'
@@ -20,6 +22,8 @@ on:
       - '.agents/**'
       - '.claude'
       - '**/*-robot.yaml'     # read by Novedu, not by the book
+      - '**/*-quiz*.yaml'
+      - 'robot-quiz-fragments.yaml'
       - 'robot-activities.yaml'
       - '**/*.md'
       - '.gitignore'

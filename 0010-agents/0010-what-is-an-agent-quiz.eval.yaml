@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/evals/eval-yaml.schema.json
+# Golden-answer regression cases for the quiz "What is an agent?". One correct, one
+# partial, one incorrect per question, plus one German answer. All answers are invented.
+# Teacher-only test data; never publish as an activity.
+
+id: what-is-an-agent-quiz-eval
+target: ./0010-what-is-an-agent-quiz.yaml
+
+questions:
+  - question: who-takes-the-photo
+    answers:
+      - expect: correct
+        answer: |
+          the llm is in a data center and not on the robot. the agent on the robot takes the photo
+      - expect: correct
+        answer: |
+          Das LLM kann nur lesen und schreiben, es hat keine Kamera. Der Agent am Roboter macht das Foto und schickt es zurück.
+      - expect: partial
+        answer: |
+          the agent takes it
+      - expect: incorrect
+        answer: |
+          The LLM is inside the robot, so it just switches on the camera and takes the photo itself.
+
+  - question: empty-prompt
+    answers:
+      - expect: correct
+        answer: |
+          no, it doesn't move because she didn't tell it to do anything
+      - expect: partial
+        answer: |
+          no the robot just stays at the base
+      - expect: incorrect
+        answer: |
+          Yes, the agent sees MISSION.md on the robot, reads it and solves the mission.
+
+  - question: read-a-tool-call
+    answers:
+      - expect: correct
+        answer: |
+          it should drive 5 metres but it crashed into something after 1.8 m
+      - expect: partial
+        answer: |
+          The order was drive 5 metres.
+      - expect: incorrect
+        answer: |
+          the robot drove 5 metres and then it looked to the front
+
+  - question: sensor-or-actuator
+    answers:
+      - expect: correct
+        answer: |
+          compass is the sensor because it measures the direction. the wheels are the actuator, they move the robot
+      - expect: partial
+        answer: |
+          The compass is the sensor and the wheels are the actuator.
+      - expect: incorrect
+        answer: |
+          the wheels are the sensor because they feel the ground, and the compass is the actuator
+
+  - question: coding-agent
+    answers:
+      - expect: correct
+        answer: |
+          the llm thinks about what is wrong and what to change, the agent opens the file and changes it
+      - expect: partial
+        answer: |
+          the agent changes the file on my computer
+      - expect: incorrect
+        answer: |
+          The agent thinks about the mistake, and the LLM opens the file on my computer and corrects it.

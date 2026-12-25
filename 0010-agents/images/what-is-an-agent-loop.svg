@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
+  </defs>
+  <rect width="860" height="330" fill="#ffffff"/>
+  <!-- LLM -->
+  <rect x="20" y="70" width="230" height="190" rx="12" fill="#e8f0fa" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="135" y="50" font-size="15" text-anchor="middle" fill="#555555">in a data center, far away</text>
+  <text x="135" y="125" font-size="26" font-weight="bold" text-anchor="middle" fill="#1f5fa8">LLM</text>
+  <text x="135" y="160" font-size="17" text-anchor="middle" fill="#222222">thinks and plans,</text>
+  <text x="135" y="184" font-size="17" text-anchor="middle" fill="#222222">but can't touch</text>
+  <text x="135" y="208" font-size="17" text-anchor="middle" fill="#222222">the robot</text>
+  <!-- robot with agent inside -->
+  <rect x="490" y="70" width="350" height="190" rx="12" fill="#faf3e6" stroke="#b0711a" stroke-width="2"/>
+  <text x="665" y="50" font-size="15" text-anchor="middle" fill="#555555">on the site</text>
+  <text x="824" y="96" font-size="17" font-weight="bold" text-anchor="end" fill="#b0711a">Robot</text>
+  <rect x="510" y="108" width="150" height="124" rx="10" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="585" y="146" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f5fa8">Agent</text>
+  <text x="585" y="176" font-size="16" text-anchor="middle" fill="#222222">a program that</text>
+  <text x="585" y="198" font-size="16" text-anchor="middle" fill="#222222">uses the tools</text>
+  <line x1="660" y1="170" x2="700" y2="170" stroke="#1f5fa8" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="710" y="140" font-size="16" fill="#222222">wheels</text>
+  <text x="710" y="165" font-size="16" fill="#222222">camera</text>
+  <text x="710" y="190" font-size="16" fill="#222222">other sensors</text>
+  <text x="710" y="215" font-size="16" fill="#222222">files</text>
+  <!-- messages -->
+  <text x="370" y="103" font-size="16" text-anchor="middle" fill="#222222">tool call</text>
+  <text x="370" y="125" font-size="15" text-anchor="middle" font-family="Courier, monospace" fill="#1f5fa8">drive(metres: 3)</text>
+  <line x1="256" y1="140" x2="502" y2="140" stroke="#1f5fa8" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="502" y1="200" x2="256" y2="200" stroke="#1f5fa8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="370" y="223" font-size="16" text-anchor="middle" fill="#222222">your prompt,</text>
+  <text x="370" y="244" font-size="16" text-anchor="middle" fill="#222222">then each result</text>
+  <text x="430" y="305" font-size="16" text-anchor="middle" fill="#555555">This goes back and forth until the LLM needs no more tools.</text>
+</svg>

@@ -7,7 +7,7 @@ project:
 
 book:
   title: "Mission: Prompt"
-  subtitle: "Five exercises with an AI agent in a robot"
+  subtitle: "Exercises with an AI agent in a robot"
   author: "Rainer Stropek"
   date: 2026-12-24
   output-file: book     # _output/book.pdf
@@ -16,7 +16,7 @@ book:
     - index.qmd
     - part: "Agents and tools"
       chapters:
-        - 0010-agents/0010-first-words.qmd
+        - 0010-agents/0010-what-is-an-agent.qmd
     - for-teachers.qmd     # always last
   page-footer:
     left: "© 2026 Rainer Stropek"

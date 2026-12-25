@@ -1,0 +1,203 @@
+---
+title: "What is an agent?"
+---
+
+You probably know agents from movies. James Bond gets an order from his headquarters,
+travels to a place that headquarters can't reach, and does something there. Then he
+reports back. An **AI agent** has a similar job, without the secrets. It does things in a
+place that somebody else can't reach. In this chapter, that place is a sandy site, and the
+agent works inside your robot.
+
+{{< robot robot-what-is-an-agent title="What is an agent?" >}}
+
+## Look around {#sec-agent-look}
+
+Open the activity. You see the terminal on the left, the agent in the middle, and the
+map on the right.
+
+![The robot is at its base and waits for you.](images/what-is-an-agent-overview.png){fig-alt="The page of the activity. A marks the terminal on the left, B the agent in the middle with a message box and the button Start mission, C the map on the right with the base and tag A."}
+
+- [A]{.mark-given} **The terminal** is where you type commands, for example to read a file
+  that is stored on the robot.
+- [B]{.mark-given} **The agent** panel shows what the agent does. You write your messages
+  in the box at the bottom.
+- [C]{.mark-given} **The map** shows where the robot and tag `A` are. The base is at
+  `0, 0`. The tag is at `6, 6`, which means 6 metres to the right and 6 metres up on the
+  map. The small arrow on the robot shows which way it's facing.
+
+Choose **4×** at the top right, so that the robot drives four times faster and you don't
+have to wait so long. The clock goes back to normal speed while the AI is thinking.
+
+Write your messages in English, because the AI answers in English too.
+
+## [1]{.mark-todo} Start without a message {#sec-agent-nothing .unnumbered}
+
+Leave the message box empty and click **Start mission**. What do you think the robot
+will do?
+
+![An empty message, and the answer.](images/what-is-an-agent-nothing.png){width=480 fig-alt="The agent panel during mission 1. The mission says No message, and the answer is: I have nothing to do."}
+
+The robot doesn't move, and you read that there is nothing to do. The clock keeps running,
+so click **Cancel mission** and then **End mission**.
+
+The text you give to an AI is called a **prompt**. The goal of the mission is stored in a
+file on the robot, but nobody looked for it, because your prompt was empty.
+
+## [2]{.mark-todo} Watch the agent work {#sec-agent-tools .unnumbered}
+
+Type this prompt and click **Start mission**:
+
+```text
+Drive 3 metres forward. Take a photo and tell me what you see. Then come back to the base.
+```
+
+Watch the agent panel while the robot moves. When the robot is back, scroll up and compare
+the panel with this picture. Your texts will be a bit different, because an AI doesn't
+always choose the same words.
+
+![Tool calls and their results in the agent panel.](images/what-is-an-agent-tool-calls.png){width=430 fig-alt="A part of the agent panel. A marks the tool call drive with 3 metres, B its result with 2.99 metres driven, C the photo of the site with a red container, and D a text that describes the photo."}
+
+- [A]{.mark-given} A **tool call** is an order to the agent. `drive` is the name of the
+  tool, and `metres: 3` says how far the robot should drive.
+- [B]{.mark-given} The agent did what the order said and reports the **result**. The robot
+  drove 2.99 metres.
+- [C]{.mark-given} The second tool call was `photo`, so the agent used the camera and sent
+  back this picture.
+- [D]{.mark-given} This text is for you. It describes what is in the photo.
+
+You also see **Mission 2 failed** at the end. That's fine for now, because your prompt
+didn't say anything about the goal of the mission.
+
+## Who gives the orders? {#sec-agent-llm}
+
+The orders come from a **large language model**, or **LLM** for short. The LLM is the
+brain. It reads your prompt and decides, step by step, what should happen next. But it runs
+on computers in a data center far away from the robot. All it can do is read what it gets
+and write an answer, so it can't turn a wheel or take a photo.
+
+That's why the LLM needs the agent. The **agent** is a program that runs on the robot. It
+tells the LLM which **tools** it has, for example `drive` and `photo`. When the LLM wants
+to use one of them, it writes a tool call. The agent does what the tool call says and sends
+the result back. Then the LLM reads the result and decides about the next step.
+
+![The LLM decides, and the agent on the robot does the work.](images/what-is-an-agent-loop.svg){width=640 fig-alt="On the left, a box for the LLM in a data center far away, which thinks and plans but can't touch the robot. An arrow with a tool call, drive 3 metres, goes to the agent, a program inside the robot. An arrow with your prompt and then each result goes back to the LLM. The agent is connected to the wheels, the camera, other sensors, and files."}
+
+In other words, the LLM controls the agent from far away, and the agent controls the robot.
+James Bond and his headquarters work in the same way.
+
+You may have heard of coding agents that help people to write programs. A coding agent runs
+on your own computer. Its tools open and change files there, because the LLM in the data
+center can't reach your files either.
+
+## The tools of your robot {#sec-agent-robot}
+
+The robot has wheels, so that it can move. A part that moves or changes something is called
+an **actuator**. The other parts in this table are **sensors**. They measure something or
+show what is around the robot.
+
+| Tool | Part of the robot | What the agent can do with it |
+|---|---|---|
+| `drive`, `turn` | Wheels | Drive forward or backward, turn to another direction |
+| `photo` | Camera | Take a photo |
+| `distance` | Distance sensor | Measure how far away the next obstacle is |
+| `gps` | GPS | Find out the position on the map |
+| `compass` | Compass | Find out which way the robot is facing |
+| `nfc_read` | NFC reader | Read a tag that is close to the robot |
+
+: The tools for the wheels and the sensors {tbl-colwidths="[20,25,55]"}
+
+The tool `status` reads all sensors except the camera at once. There is also a tool with
+the name `bash`. The agent uses it to read and write the files that are stored on the
+robot.
+
+## [3]{.mark-todo} Solve the mission {#sec-agent-mission .unnumbered}
+
+The goal of the mission is in the file `MISSION.md`. To read it, click into the terminal,
+type this command, and press Enter:
+
+```bash
+cat MISSION.md
+```
+
+The command `cat` shows the content of a file:
+
+```text
+# What is an agent?
+
+An NFC tag (A) stands on the site. The map shows where.
+The tag holds a secret code. The code changes with every mission.
+
+Make the robot read the tag, come back to the base and bring the code
+along as a JSON array in the file `codes.json`:
+
+    ["the code"]
+```
+
+An **NFC tag** is a small chip that a device can read when it's very close, like the chip
+in a bank card. **JSON** is a text format that programs can read easily, and a **JSON
+array** is a list in square brackets. Your list has only one entry, the code.
+
+Now write a prompt that makes the mission succeed. You don't have to repeat what is in
+`MISSION.md`, because the agent has a tool to read it. But the LLM doesn't know about the
+file until you mention it, and it can't see the map. Check that your prompt answers these
+two questions:
+
+- Which file describes the mission?
+- Where is the tag?
+
+Start the mission and read the tool calls while the robot is on its way. Can you find the
+one that opens `MISSION.md`, and the one that reads the code from the tag? You've solved
+the mission when you see a green box with **Mission 3 succeeded**.
+
+Then type `cat codes.json` into the terminal. You see the file that the agent wrote, with
+the code from the tag.
+
+::: {.hint title="The robot drives around and doesn't find the tag"}
+The LLM doesn't know where the tag is. Write the position into your prompt. You find the
+two numbers below the tag on the map.
+:::
+
+::: {.hint title="codes.json does not exist"}
+The LLM doesn't know that the agent should save the code in a file. Tell it in your prompt
+to read the file that describes the mission.
+:::
+
+::: {.hint title="The robot reads the tag and then gets lost"}
+LLMs sometimes make mistakes with directions. Write in your prompt that the base is at
+`0, 0`, and that the agent should check its position and its direction before it drives
+back.
+:::
+
+::: {.hint title="The robot is away from the base and nothing happens"}
+The LLM may think that the robot is already back. Wait until the time is up, or cancel the
+mission and start it again with the same prompt.
+:::
+
+## Look back {#sec-agent-back}
+
+Compare your three missions. The LLM was the same each time, and the agent had the same
+tools. Only your prompt was different. Without a prompt, the LLM had no reason to use a
+tool. In mission 2 it used the tools for exactly the things you asked for. In mission 3
+your prompt led it to the file and to the tag, so it could plan the whole way on its own.
+
+## Make it yours {#sec-agent-yours}
+
+- Type `tools` into the terminal. You see the list of tools that the agent sends to the
+  LLM, with a description of each one. Scroll up to the description of `drive`. How can the
+  robot drive backward?
+- Use **Send message** to tell the AI your favorite animal and ask it to remember that.
+  Then start a mission with the question what your favorite animal is. The LLM doesn't know
+  it anymore, because every mission starts with an empty memory.
+- Write a prompt that makes the robot drive in a square and take a photo at every corner.
+  Novedu will say that the mission failed, because the robot doesn't bring back a code. Use
+  the map to check whether the robot really drove a square.
+
+::: {.print-hints}
+:::
+
+## Check your understanding {#sec-quiz-agent}
+
+This quiz has five questions about the LLM, the agent, and its tools. Answer in your own
+words.
+
+{{< quiz what-is-an-agent title="What is an agent?" >}}

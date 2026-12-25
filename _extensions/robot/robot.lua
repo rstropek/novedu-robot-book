@@ -32,7 +32,8 @@ end
 -- also carries a QR code (for a phone) and the full address in print (for a
 -- keyboard).
 --
--- The block comes from the `tutor` extension of the Creative Coding 2 book.
+-- The block comes from the Creative Coding 2 book. The same block sits in
+-- _extensions/quiz/quiz.lua. Change one, change the other.
 
 local PRINT_LINK_HEADER = [[
 \ifdefined\ddplinkrow\else

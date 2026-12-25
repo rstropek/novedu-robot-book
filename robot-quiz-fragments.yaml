@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/fragments/fragment-yaml.schema.json
+# Shared fragment library for the robot book's Novedu quizzes.
+#
+# A quiz has TWO template hosts, and this library feeds both:
+#   instructions:            -> {{fragment "shared.quiz_context"}}
+#   discussion.instructions: -> {{fragment "shared.discussion_frame" ...}}
+#
+# Grading runs on GPT-6 Luna via OpenRouter. Everything generic
+# about verdicts (what partial means, paraphrases count, no length reward) is
+# said ONCE here; the per-question rubric in a quiz lists only the expected
+# answer and the aspects the student must state, and grows only when its
+# golden-answer eval shows the grader needs more. Edit the text here,
+# push, and every quiz serves the new wording immediately (the server
+# re-reads the raw URL).
+#
+# Keep this library minimal — a broken fragment fails ALL quizzes at once.
+# Validate the library AND a couple of quizzes after every edit here:
+#
+#     npx @novedu/cli validate robot-quiz-fragments.yaml --kind fragment
+
+id: robot-quiz-fragments
+fragments:
+  # Shared context for BOTH the quiz grader and the discussion chat (the app
+  # prepends the rendered `instructions:` to both system prompts).
+  - id: quiz_context
+    content: |
+      The students are teenagers and young adults who learn to work with an
+      AI agent that controls a simulated robot. Many of them can't program.
+      In the course book, the LLM is the brain that runs far away in a data
+      center, and "agent" means the program on the robot that carries out the
+      LLM's tool calls. The book is in English; most students speak German as
+      their first language.
+
+      Grading. Each question's criteria state the expected answer and the
+      aspects the student must state. Verify technical correctness against
+      them:
+      - `correct`: every required aspect is present and nothing stated is
+        wrong.
+      - `partial`: some required aspects are present, or the answer is right
+        but a stated detail is wrong.
+      - `incorrect`: no required aspect is present, or the core claim is
+        wrong.
+      When unsure between two verdicts, choose the lower one.
+
+      - Answers in English or German are equally fine. Respond to the content,
+        not the language; spelling and grammar never count.
+      - The students use their own words. Everyday wording counts whenever the
+        idea is right; never require a technical term the criteria don't name.
+      - A concise answer scores equal to or better than a long one at the same
+        correctness. Never reward length.
+      - Feedback is always in simple English a 16-year-old English learner
+        understands, even when the student answers in German. When the
+        verdict is not `correct`, state the correct answer. When
+        `partial`, name what is right and then what is missing.
+      - Never mention scores, grades, marks, or the grading criteria, and
+        never write the verdict or a label such as `Verdict:` into the
+        feedback; start with the content.
+
+  # The discussion chat's guidance, appended AFTER the app's built-in
+  # discussion prompt. Each quiz supplies only what is chapter-specific: the
+  # code example, the scope phrase, and the two concept lists.
+  - id: discussion_frame
+    input_schema:
+      type: object
+      required:
+        - scope
+        - knows
+        - not_yet
+      properties:
+        example:
+          type: string
+          default: ""
+        scope:
+          type: string
+        knows:
+          type: array
+          items:
+            type: string
+        not_yet:
+          type: array
+          items:
+            type: string
+        german_tail:
+          type: string
+          default: "code and command names"
+    content: |
+      You may reveal and explain the correct answer. Keep explanations tiny and concrete: one idea at a time, with {{#if example}}a short example like `{{example}}`{{else}}a small everyday example{{/if}} where it helps.
+
+      Stay strictly within what a student knows {{scope}}:
+
+      {{#each knows}}
+      - {{this}}
+      {{/each}}
+
+      Do not introduce:
+
+      {{#each not_yet}}
+      - {{this}}
+      {{/each}}
+
+      If the student writes in German, you may answer in German; keep {{german_tail}} in English.

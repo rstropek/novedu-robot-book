@@ -5,10 +5,9 @@ tags that stand on a sandy site, and the robot has to bring them back to its bas
 The robot and the site are simulated in your browser, but the AI that controls the robot
 is a real one.
 
-An **AI agent** sits inside the robot. That's a language model that can run commands, and
-this one has commands for driving and for taking photos. During a mission you can't steer
-the robot yourself. You write a message to the agent before it leaves, and the agent
-decides what to do based on that message.
+During a mission you can't steer the robot yourself. An **AI agent** inside the robot does
+that for you, and it can also take photos on the way. You write a message before the robot
+leaves, and what the agent does depends on that message.
 
 ![A photo that the robot took on its way across the site.](images/photo-capsule.jpg){width=560 fig-alt="A sandy site under a blue sky. In the middle stands a gray and white space capsule with the word Novedu, to the left a red container, to the right a blue one."}
 

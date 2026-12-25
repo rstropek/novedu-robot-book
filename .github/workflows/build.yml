@@ -1,5 +1,8 @@
 # Renders the book on every push and pull request. The PDF and the zipped website are
 # kept as artifacts of the run.
+#
+# Pushes to main (not pull requests) also deploy `_output/` to GitHub Pages:
+# the book at the site root, the PDF at /book.pdf.
 name: Build book
 
 on:
@@ -90,3 +93,26 @@ jobs:
           name: robot-book-website
           path: robot-book-website.zip
           if-no-files-found: error
+
+      # Pull requests build the book but never publish it.
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _output
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # Only this job may write to Pages; the build job stays read-only.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

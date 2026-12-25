@@ -10,7 +10,9 @@ book:
   subtitle: "Exercises with an AI agent in a robot"
   author: "Rainer Stropek"
   date: 2026-12-24
-  output-file: book     # _output/book.pdf
+  # Base name of the PDF: `_output/book.pdf`, which GitHub Pages serves at /book.pdf.
+  output-file: book
+  site-url: https://rstropek.github.io/novedu-robot-book/
   downloads: [pdf]
   chapters:
     - index.qmd

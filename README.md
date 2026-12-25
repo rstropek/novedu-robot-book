@@ -9,6 +9,10 @@ work. Readers are teenagers and young adults with English as their second langua
 * an HTML book in `_output/`
 * one PDF, `_output/book.pdf`, laid out for print
 
+Every push to `main` publishes both to GitHub Pages: the book at
+<https://rstropek.github.io/novedu-robot-book/> and the PDF at
+<https://rstropek.github.io/novedu-robot-book/book.pdf>.
+
 The setup follows the book
 [Creative Coding 2](https://github.com/rstropek/ddp-ts-oop-course).
 
@@ -27,7 +31,7 @@ The setup follows the book
 | `_extensions/` | Quarto extensions: the shortcodes `robot`, `quiz`, and `tutor` for the boxes that open an activity, and `rounds` for badges and hints |
 | `pdf-compact.tex`, `styles.css` | The print layout and the HTML styles |
 | `.agents/skills/` | Skills for AI agents. `.claude` is a symlink to `.agents` |
-| `.github/workflows/` | CI: renders the book and keeps the PDF and the website as artifacts |
+| `.github/workflows/` | CI: renders the book, keeps the PDF and the website as artifacts, and publishes both to GitHub Pages |
 
 ## Building the book
 

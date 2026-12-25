@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-cli-enables-scripting
+title: Scripts for the robot
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  Three NFC tags (A, B, and C) stand on the corners of a square. The
+  base is the fourth corner. Each side of the square is 4 metres long.
+
+  Make the robot read all three tags, come back to the base and bring
+  the codes along as a JSON array in the file `codes.json`:
+
+      ["code of A", "code of B", "code of C"]
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: high
+
+# The LLM has only the tool `bash`. It controls the robot with the command `robot`.
+robot_access: [cli]
+turn_on_spot: true
+mission_minutes: 5
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-10, -5], to: [15, 20] }
+  # Not on the way, so that the photos at the corners show something.
+  boxes:
+    - { from: [-6, 11], to: [-3, 14] }
+    - { from: [10, 6], to: [12, 9] }
+  # The corners of the square that the students' first script drives.
+  tags:
+    A: [0, 4]
+    B: [4, 4]
+    C: [4, 0]
+
+goal:
+  - file: codes.json
+    array_contains: [$tags.A, $tags.B, $tags.C]

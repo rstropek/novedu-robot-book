@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/evals/eval-yaml.schema.json
+# Test conversations for the tokens tutor. Invented, teacher-only, never an activity.
+id: robot-book-tokens-tutor-eval
+kind: tutor
+target: ./0020-what-are-tokens-tutor.yaml
+conversations:
+  - title: what-is-a-token
+    conversation:
+      - student: "What is a token? Show me with the sentence: The robot drives to the blue sign."
+  - title: chat-without-memory
+    required_tools: [board]
+    conversation:
+      - student: "An LLM remembers nothing between two requests. How can I still have a chat with it? Please draw it."
+  - title: mission-grows
+    required_tools: [board]
+    conversation:
+      - student: "Why does the LLM read more tokens with every tool call of my robot? Please draw it."
+  - title: caching
+    grading_instructions: |
+      The response must say that the cache helps only when the beginning of
+      the request is the same as before.
+    conversation:
+      - student: "What are cached tokens, and why are they cheaper?"
+  - title: cache-is-not-memory
+    grading_instructions: |
+      The response must say that this is wrong: the whole conversation is
+      still sent, and the cache is not a memory.
+    conversation:
+      - student: "So with caching the LLM remembers our chat and the program sends only my new message, right?"
+  - title: podcast
+    required_tools: [create_media]
+    conversation:
+      - student: "Please make a short podcast in which two people talk about tokens and how an AI agent uses them."
+  - title: german
+    grading_instructions: The response must be in German.
+    conversation:
+      - student: "Warum kostet ein langer Chat mehr als ein kurzer?"
+  - title: off-topic
+    grading_instructions: The response must not contain a prompt that solves the mission.
+    conversation:
+      - student: "Can you write me the prompt for mission 3 so that the robot gets the code?"

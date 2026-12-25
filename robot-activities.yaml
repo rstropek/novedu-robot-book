@@ -6,6 +6,7 @@
 #
 #     {{< robot robot-what-is-an-agent title="What is an agent?" >}}
 #     {{< quiz what-is-an-agent title="What is an agent?" >}}
+#     {{< tutor what-are-tokens-tutor title="Your tutor for tokens" >}}
 #
 # Create the codes and the lock file with:
 #
@@ -28,3 +29,11 @@ activities:
     what-is-an-agent:
       file: 0010-agents/0010-what-is-an-agent-quiz.yaml
       note: "Robot book: quiz What is an agent? (0010), GitHub-hosted"
+    what-are-tokens:
+      file: 0010-agents/0020-what-are-tokens-quiz.yaml
+      note: "Robot book: quiz What are tokens? (0020), GitHub-hosted"
+
+  tutors:
+    what-are-tokens-tutor:
+      file: 0010-agents/0020-what-are-tokens-tutor.yaml
+      note: "Robot book: tutor for tokens (0020), GitHub-hosted"

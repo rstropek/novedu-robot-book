@@ -33,7 +33,7 @@ end
 -- keyboard).
 --
 -- The block comes from the Creative Coding 2 book. The same block sits in
--- _extensions/quiz/quiz.lua. Change one, change the other.
+-- _extensions/quiz/quiz.lua and _extensions/tutor/tutor.lua. Change one, change the others.
 
 local PRINT_LINK_HEADER = [[
 \ifdefined\ddplinkrow\else

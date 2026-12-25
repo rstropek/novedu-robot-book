@@ -12,7 +12,9 @@ on:
       - '.claude'             # symlink to .agents
       - '**/*-robot.yaml'     # read by Novedu, not by the book
       - '**/*-quiz*.yaml'
+      - '**/*-tutor*.yaml'
       - 'robot-quiz-fragments.yaml'
+      - 'robot-tutor-fragments.yaml'
       - 'robot-activities.yaml'
       - '**/*.md'             # notes/READMEs — book chapters are .qmd
       - '.gitignore'
@@ -23,7 +25,9 @@ on:
       - '.claude'
       - '**/*-robot.yaml'     # read by Novedu, not by the book
       - '**/*-quiz*.yaml'
+      - '**/*-tutor*.yaml'
       - 'robot-quiz-fragments.yaml'
+      - 'robot-tutor-fragments.yaml'
       - 'robot-activities.yaml'
       - '**/*.md'
       - '.gitignore'

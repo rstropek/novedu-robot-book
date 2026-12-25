@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/quizzes/quiz-yaml.schema.json
+# Quiz for the book chapter "What are tokens?"
+# (0010-agents/0020-what-are-tokens.qmd).
+
+id: what-are-tokens-quiz
+name: "Quiz: What are tokens?"
+title: "Check your understanding: what are tokens?"
+description: |
+  Eight short questions about the chapter *What are tokens?* Answer in your
+  own words. There are no answer options to pick from, and this quiz is
+  anonymous: it's here for you, so you can see what you already understand
+  and what you should ask the tutor again. One or two sentences are enough
+  for most answers, and answering in German is fine too.
+
+llm:
+  model: openai/gpt-6-luna
+  provider: OpenRouter
+  reasoning: medium
+
+fragment_files:
+  - id: shared
+    url: "../robot-quiz-fragments.yaml"
+instructions: |
+  {{fragment "shared.quiz_context"}}
+
+discussion:
+  instructions: |
+    {{fragment "shared.discussion_frame"
+      example="The | robot | drives"
+      scope="after the second chapter of the robot book"
+      knows=(array
+        "the LLM runs in a data center, the agent is a program on the robot that carries out tool calls and sends the results back"
+        "a token is a piece of text: a word, a part of a word, or a single character; other languages than English often need more tokens"
+        "input tokens are what the LLM reads, output tokens are what it writes; providers charge for both, and output tokens cost more"
+        "an LLM is stateless: the program sends the whole conversation again with every message"
+        "an agent sends the instructions, the list of tools, the prompt, and all earlier tool calls and results with every request"
+        "the context window is the largest number of tokens an LLM can work with at once"
+        "cached tokens: when a request starts with exactly the same tokens as an earlier one, that part is cheaper and faster")
+      not_yet=(array
+        "the `robot` command line, shell scripts, and vim"
+        "the file `AGENTS.md`"
+        "how a language model works inside, embeddings, or tokenizer algorithms"
+        "MCP or agent frameworks")}}
+
+questions:
+  - id: what-is-a-token
+    title: "Pieces of text"
+    question: |
+      What is a token? Is it the same as a word?
+    evaluation: |
+      Expected: a token is a piece of text that the LLM reads or writes; it
+      is not the same as a word, because a token can also be a part of a word
+      or a single character.
+      Required: (1) a token is a piece or unit of text for the LLM; (2) it is
+      not always a whole word.
+      Partial: exactly one of the two aspects.
+      Incorrect: says a token is always one word or one letter.
+
+  - id: input-output
+    title: "Input and output"
+    question: |
+      After a mission you see the numbers **Input** and **Output**. What does
+      each of them count?
+    evaluation: |
+      Expected: Input counts the tokens the LLM read, Output counts the
+      tokens the LLM wrote.
+      Required: (1) input = what the LLM reads or gets; (2) output = what the
+      LLM writes or answers. The word "token" may be missing.
+      Partial: exactly one of the two is right.
+      Incorrect: the two are swapped, or input means only the student's prompt
+      and output is wrong too.
+
+  - id: chat-memory
+    title: "How does it know my name?"
+    question: |
+      Ben writes his name in the first message of a chat. In his fifth
+      message he asks what his name is, and the LLM answers correctly. But an
+      LLM is stateless, so it remembers nothing between two requests. How can
+      it know the name?
+    evaluation: |
+      Expected: the chat program sends the whole conversation again with each
+      new message, so Ben's first message is part of the fifth request.
+      Required: the earlier messages, or the whole chat, are sent to the LLM
+      again. It counts as correct when the answer doesn't say who sends them.
+      Partial: says that the chat is saved somewhere, without saying that the
+      LLM gets it again.
+      Incorrect: says the LLM remembers or learns the name.
+
+  - id: more-tool-calls
+    title: "Two missions"
+    question: |
+      Two missions start with prompts of the same length. In mission A the LLM
+      makes 3 tool calls, in mission B it makes 16. Why does the LLM read many
+      more tokens in mission B?
+    evaluation: |
+      Expected: after every tool call the agent sends a new request, and each
+      request contains everything so far again: instructions, tools, prompt,
+      and all earlier tool calls and results.
+      Required: (1) more tool calls mean more requests to the LLM, or more
+      results that the LLM has to read; (2) the earlier content is sent or
+      read again each time.
+      Partial: exactly one of the two aspects.
+      Incorrect: gives another reason, for example that the robot drives a
+      longer way.
+
+  - id: context-window
+    title: "A chat that is too long"
+    question: |
+      What is the context window of an LLM, and what can a program do when a
+      chat gets too long for it?
+    evaluation: |
+      Expected: the context window is the largest number of tokens the LLM can
+      work with at once; the program can shorten or summarize the chat, leave
+      out old messages, or start a new one.
+      Required: (1) a limit for how much text or how many tokens the LLM can
+      read at once; (2) one possible way out: summarize, shorten, leave out
+      old messages, or start a new chat.
+      Partial: exactly one of the two aspects.
+      Incorrect: says it is a window on the screen, or a limit for the number
+      of chats.
+
+  - id: cached-tokens
+    title: "From the cache"
+    question: |
+      A mission had 29,131 input tokens, and 28,163 of them came from the
+      cache. What does that mean, and why is it good?
+    evaluation: |
+      Expected: the LLM had already processed this part in an earlier request,
+      so the work could be reused; that makes these tokens cheaper and the
+      answer faster.
+      Required: (1) this part was the same as in an earlier request or was
+      processed before; (2) an advantage: cheaper or faster (one is enough).
+      Partial: exactly one of the two aspects.
+      Incorrect: says that these tokens were not sent, or that the LLM
+      remembers them, and names no advantage.
+
+  - id: same-beginning
+    title: "The time at the top"
+    question: |
+      A programmer builds a chat program. It writes the current time, with
+      seconds, at the very beginning of every request. After that come the
+      instructions and the chat. Why does the cache not help here?
+    evaluation: |
+      Expected: the cache helps only when a request starts with exactly the
+      same tokens as an earlier one; the time is different in every request,
+      so everything after it has to be processed again.
+      Required: (1) the beginning of the request is different each time;
+      (2) the cache needs the same beginning, or everything after a change has
+      to be processed again.
+      Partial: only says that the time changes, without the link to the
+      cache.
+      Incorrect: gives another reason, for example that the time needs too
+      many tokens.
+
+  - id: new-topic
+    title: "A new topic"
+    question: |
+      Mia has worked with a coding agent on a game for two hours, all in one
+      conversation. Now she wants its help with a completely different
+      program. Why should she start a new conversation?
+    evaluation: |
+      Expected: in the old conversation, the whole chat about the game would
+      be sent again with every request, which costs tokens and brings nothing
+      for the new program.
+      Required: the old content would be read or sent again and again, so it
+      costs unnecessary tokens or money, or fills the context window. It also
+      counts as correct when the answer says that the old content is still
+      part of every request and can confuse the LLM.
+      Partial: says only that it is cheaper, faster, or better, without the
+      reason.
+      Incorrect: says that a new conversation makes no difference, or that the
+      agent keeps the old chat in its memory anyway.

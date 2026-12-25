@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/evals/eval-yaml.schema.json
+# Golden-answer regression cases for the quiz "What are tokens?". One correct, one
+# partial, one incorrect per question, plus German answers. All answers are invented.
+# Teacher-only test data; never publish as an activity.
+
+id: what-are-tokens-quiz-eval
+target: ./0020-what-are-tokens-quiz.yaml
+
+questions:
+  - question: what-is-a-token
+    answers:
+      - expect: correct
+        answer: |
+          a piece of text that the llm reads. it can be a word but also just a part of a word
+      - expect: correct
+        answer: |
+          Ein Token ist ein Stück Text. Oft ist es ein Wort, manchmal aber nur ein Teil davon oder ein Punkt.
+      - expect: partial
+        answer: |
+          it's a small piece of text for the llm
+      - expect: incorrect
+        answer: |
+          Yes, one token is always exactly one word.
+
+  - question: input-output
+    answers:
+      - expect: correct
+        answer: |
+          input is what the llm reads and output is what it writes
+      - expect: partial
+        answer: |
+          Output is everything the LLM writes. Input is how many files are on the robot.
+      - expect: incorrect
+        answer: |
+          Input is what the LLM wrote and output is what it had to read.
+
+  - question: chat-memory
+    answers:
+      - expect: correct
+        answer: |
+          because all the old messages are sent again with the new one
+      - expect: partial
+        answer: |
+          The chat is saved on the computer.
+      - expect: incorrect
+        answer: |
+          The LLM learned his name from the first message and keeps it in its memory.
+
+  - question: more-tool-calls
+    answers:
+      - expect: correct
+        answer: |
+          after each tool call there is a new request and it has everything from before in it again, so it gets longer and longer
+      - expect: correct
+        answer: |
+          Bei jedem Tool Call wird der ganze Verlauf nochmal ans LLM geschickt, und bei B passiert das viel öfter.
+      - expect: partial
+        answer: |
+          because there are more requests to the llm
+      - expect: incorrect
+        answer: |
+          because the robot has to drive a longer way in mission B
+
+  - question: context-window
+    answers:
+      - expect: correct
+        answer: |
+          it's the maximum number of tokens the llm can read at once. the program can make a summary of the old messages
+      - expect: partial
+        answer: |
+          It is the limit for how many tokens an LLM can handle.
+      - expect: incorrect
+        answer: |
+          It is the window on the screen where I see the chat. You can make it bigger.
+
+  - question: cached-tokens
+    answers:
+      - expect: correct
+        answer: |
+          these tokens were already processed in the request before, so they are cheaper
+      - expect: partial
+        answer: |
+          it's good because it costs less
+      - expect: incorrect
+        answer: |
+          It means that the robot saved 28,163 photos.
+
+  - question: same-beginning
+    answers:
+      - expect: correct
+        answer: |
+          the time is always different so the start isn't the same, and then everything after it can't come from the cache
+      - expect: partial
+        answer: |
+          Because the time is different in every request.
+      - expect: incorrect
+        answer: |
+          Because the time is very long and needs too many tokens.
+
+  - question: new-topic
+    answers:
+      - expect: correct
+        answer: |
+          otherwise the whole chat about the game is sent every time and she pays for tokens she doesn't need
+      - expect: partial
+        answer: |
+          because it is cheaper
+      - expect: incorrect
+        answer: |
+          It makes no difference, she can just continue in the old one.

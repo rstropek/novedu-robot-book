@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 185" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="185" fill="#ffffff"/>
+  <text x="20" y="28" font-size="15" fill="#555555">English</text>
+  <rect x="20" y="40" width="56" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="48" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">The</text>
+  <rect x="81" y="40" width="79" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="121" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">robot</text>
+  <rect x="165" y="40" width="90" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="210" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">drives</text>
+  <rect x="261" y="40" width="45" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="283" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">to</text>
+  <rect x="310" y="40" width="56" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="339" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">the</text>
+  <rect x="372" y="40" width="68" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="405" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">blue</text>
+  <rect x="444" y="40" width="68" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="478" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">sign</text>
+  <rect x="517" y="40" width="33" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="534" y="66" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">.</text>
+  <text x="700" y="66" font-size="18" font-weight="bold" text-anchor="end" fill="#222222">8 tokens</text>
+  <text x="20" y="113" font-size="15" fill="#555555">German</text>
+  <rect x="20" y="125" width="56" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="48" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">Der</text>
+  <rect x="81" y="125" width="56" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="109" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">Rob</text>
+  <rect x="142" y="125" width="68" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="176" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">oter</text>
+  <rect x="215" y="125" width="79" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="254" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">fährt</text>
+  <rect x="299" y="125" width="56" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="327" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">zum</text>
+  <rect x="360" y="125" width="45" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="383" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">bl</text>
+  <rect x="410" y="125" width="68" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="444" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">auen</text>
+  <rect x="483" y="125" width="90" height="40" rx="6" fill="#fbe3bd" stroke="#b0711a" stroke-width="1.5"/>
+  <text x="528" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">Schild</text>
+  <rect x="578" y="125" width="33" height="40" rx="6" fill="#d6e6f7" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="595" y="151" font-size="19" text-anchor="middle" font-family="Courier, monospace" fill="#222222">.</text>
+  <text x="700" y="151" font-size="18" font-weight="bold" text-anchor="end" fill="#222222">9 tokens</text>
+</svg>

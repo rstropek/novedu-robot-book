@@ -55,8 +55,9 @@ end
 -- also carries a QR code (for a phone) and the full address in print (for a
 -- keyboard).
 --
--- The same block sits in _extensions/robot/robot.lua. Change one, change the other. The
--- LaTeX half guards itself with \ifdefined, so both can add it to the same document.
+-- The same block sits in _extensions/robot/robot.lua and _extensions/tutor/tutor.lua. Change
+-- one, change the others. The LaTeX half guards itself with \ifdefined, so all of them can
+-- add it to the same document.
 
 local PRINT_LINK_HEADER = [[
 \ifdefined\ddplinkrow\else

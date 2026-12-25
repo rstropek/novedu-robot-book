@@ -17,6 +17,7 @@ book:
     - part: "Agents and tools"
       chapters:
         - 0010-agents/0010-what-is-an-agent.qmd
+        - 0010-agents/0020-what-are-tokens.qmd
     - for-teachers.qmd     # always last
   page-footer:
     left: "© 2026 Rainer Stropek"

@@ -1,0 +1,99 @@
+---
+title: "What are tokens?"
+---
+
+At the end of every mission, Novedu shows how many **tokens** the LLM needed. LLMs count
+everything they read and write in tokens, and companies that run LLMs usually charge for
+each of them. So it's good to know what a token is and why some missions need so many of
+them. In this chapter you find that out with an AI tutor that you can ask anything about
+tokens.
+
+Do you know this already? Try to explain why a long chat needs more tokens than a short
+one, and what cached tokens are. If that's easy for you, go straight to the
+[quiz](#sec-quiz-tokens).
+
+## [1]{.mark-todo} Compare two missions {#sec-tokens-compare .unnumbered}
+
+Here are the results of two missions from the chapter *What is an agent?* In the first one,
+the robot only took a photo and came back:
+
+![The mission with the photo.](images/what-are-tokens-small.png){width=430 fig-alt="The result box of a mission that failed. Below the text are five numbers: Tokens 6,480, Input 6,233, Input from cache 5,529, Output 247, Model calls 4."}
+
+In the second one, the robot read the tag and brought back the code:
+
+![The mission with the code.](images/what-are-tokens-solved.png){width=430 fig-alt="The result box of a mission that succeeded. Below the text are five numbers: Tokens 30,173, Input 29,131, Input from cache 28,163, Output 1,042, Model calls 17."}
+
+**Input** is what the LLM read, and **Output** is what it wrote. **Model calls** says how
+often the agent sent a request to the LLM.
+
+Look at the first mission again. Its prompt was *"Drive 3 metres forward. Take a photo and
+tell me what you see. Then come back to the base."* These are only 19 words, but the LLM
+read 6,233 tokens. Where do all the other tokens come from? And why did the second mission
+need almost five times as many?
+
+Open the activity *What is an agent?* again and start a mission with your best prompt. Write
+down its five numbers, because you'll need them at the end of this chapter.
+
+## Words in pieces {#sec-tokens-pieces}
+
+An LLM doesn't read a text letter by letter or word by word. Before it gets a text, a program cuts the text
+into pieces, and these pieces are the **tokens**. A token can be a word, a part of a word, or
+a single character such as a period.
+
+![The same sentence in two languages, cut for the LLM GPT-4o.](images/what-are-tokens-cut.svg){width=640 fig-alt="The English sentence The robot drives to the blue sign is cut into 8 tokens, one for each word and one for the period. The German sentence Der Roboter fährt zum blauen Schild is cut into 9 tokens, because Roboter and blauen are cut into two pieces each."}
+
+Short, common words are often one token. The German words *Roboter* and *blauen* were cut
+into two pieces each. Other LLMs may cut the same sentences in a different way.
+
+## [2]{.mark-todo} Ask the tutor {#sec-tokens-tutor .unnumbered}
+
+This tutor can explain everything about tokens, and it knows how your robot works. Use it
+to find out where the many tokens of a mission come from.
+
+{{< tutor what-are-tokens-tutor title="Your tutor for tokens" >}}
+
+The tutor has a whiteboard next to the chat. In this example, a student asked how a chat is
+possible with an LLM that remembers nothing:
+
+![The tutor explains and draws at the same time.](images/what-are-tokens-tutor.png){fig-alt="On the left the chat: the student asks how a chat with an LLM works although it remembers nothing between two requests, and the tutor answers and asks a question back. On the right the whiteboard with a drawing of the messages between you, the chat program, and the LLM."}
+
+These questions are a good start:
+
+1. How many tokens does a page of text have, and why does a German text often need more
+   tokens than an English one?
+2. What is the difference between input tokens and output tokens? Which of them cost more?
+3. An LLM is **stateless**, which means that it remembers nothing from one request to the
+   next. How can I still have a chat with it?
+4. What is a context window, and what happens when a chat gets too long for it?
+5. Why does the LLM read more tokens with every tool call of my robot?
+6. What are cached tokens, and why are they cheaper? What has to stay the same so that the
+   cache can help?
+7. How can I save tokens when I work with a coding agent?
+
+You learn more from the tutor when you have a real conversation with it:
+
+- Ask one question at a time. When an answer contains a word you don't know, ask about that
+  word before you go on.
+- The tutor often ends its answer with a question. Answer it in your own words, because then
+  the tutor can tell you what you've understood and what is still wrong.
+- Ask for a drawing when a text is hard to follow. You can also ask the tutor to change the
+  drawing, for example to show what comes from the cache.
+- If you like to listen, ask for a podcast about the things you've talked about. After a few
+  minutes you find it on the start page of Novedu under **My Media**.
+
+## [3]{.mark-todo} Explain your own numbers {#sec-tokens-explain .unnumbered}
+
+Go back to the five numbers of your mission. Try to answer these questions without the
+tutor:
+
+- Why is the input so much bigger than the output?
+- Why did the LLM read much more than your prompt?
+- What does **Input from cache** tell you?
+
+Then send the tutor your numbers together with your answers, and ask whether you're right.
+
+## Check your understanding {#sec-quiz-tokens}
+
+This quiz has eight questions about tokens, chats, and the cache. Answer in your own words.
+
+{{< quiz what-are-tokens title="What are tokens?" >}}

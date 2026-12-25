@@ -23,6 +23,9 @@ activities:
     robot-what-is-an-agent:
       file: 0010-agents/0010-what-is-an-agent-robot.yaml
       note: "Robot book: What is an agent? (0010), GitHub-hosted"
+    robot-cli-for-the-agent:
+      file: 0010-agents/0030-cli-for-the-agent-robot.yaml
+      note: "Robot book: A command line for the agent (0030), GitHub-hosted"
 
   # One quiz per chapter, keyed by the chapter's name.
   quizzes:

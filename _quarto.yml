@@ -18,6 +18,7 @@ book:
       chapters:
         - 0010-agents/0010-what-is-an-agent.qmd
         - 0010-agents/0020-what-are-tokens.qmd
+        - 0010-agents/0030-cli-for-the-agent.qmd
     - for-teachers.qmd     # always last
   page-footer:
     left: "© 2026 Rainer Stropek"

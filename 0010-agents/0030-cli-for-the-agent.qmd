@@ -1,0 +1,177 @@
+---
+title: "A command line for the agent"
+---
+
+In the chapter *What is an agent?*, the agent had a tool for each part of the robot, for
+example `drive` for the wheels and `photo` for the camera. In this chapter you get the same
+robot and the same mission, but these tools are gone. The LLM can still solve the mission,
+and to see how, you control the robot yourself first.
+
+{{< robot robot-cli-for-the-agent title="A command line for the agent" >}}
+
+## [1]{.mark-todo} Drive the robot yourself {#sec-cli-drive .unnumbered}
+
+Open the activity and choose **4×** at the top right. Click into the terminal, type `robot`,
+and press Enter:
+
+```text
+Drives the robot and reads its sensors.
+
+Usage: robot <command> [options]
+
+Commands:
+  drive <metres>  Drive along a path of this length
+  turn <degrees>  Turn on the spot
+  gps             Print the position as x,y
+  compass         Print the heading in degrees
+  distance        Measure how far away the next obstacle is
+  photo           Take a picture
+  nfc read        Read the NFC tag next to the robot
+  status          Print the time left and all sensors
+  home            Put the robot back to the base
+```
+
+`robot` is a program on the robot that you control by typing text. That's called a
+**command line interface**, or **CLI** for short. The list shows what the program can do for
+you, and you probably recognize most of the names. The terminal also shows a few lines about
+options below the list. You need them in the next step.
+
+Type these commands one after the other, and look at the map after each of them:
+
+```bash
+robot gps
+robot drive 3
+robot gps
+robot photo
+robot distance
+robot turn 90
+robot compass
+```
+
+![The terminal after the first four commands.](images/cli-for-the-agent-by-hand.png){fig-alt="On the left the terminal with the commands robot gps, robot drive 3, robot gps, and robot photo and their answers. In the middle the agent panel with the photo of the site. On the right the map, where the robot stands 3 metres above the center of the base."}
+
+Every command answers with a short text. The first `robot gps` prints `0.00,0.00`, because
+the robot is at the base. After `robot drive 3` the second number is about 3, so the robot
+has moved up on the map. The photo appears in the middle, but only for you. The text below
+it says that the agent doesn't get it.
+
+`robot distance` prints `5.00`. The sensor can't look farther than 5 metres, so this number
+means that nothing is in the way for the next 5 metres.
+
+When you want to start again, type `robot home`. It puts the robot back to the base.
+
+## [2]{.mark-todo} Ask for help {#sec-cli-help .unnumbered}
+
+How can you know that `robot turn 90` turns the robot to the right and not to the left? You
+ask the command. Add `--help` to it:
+
+```bash
+robot turn --help
+```
+
+The first part of the answer is the important one for you:
+
+```text
+Usage: robot turn <degrees>
+
+Turns on the spot and waits until it is done. Stops when the robot
+bumps into something: its corners are 0.7 m away from the gps
+position. The exit code is 1 when the robot did not get to the end.
+
+  <degrees>           How far, up to 360. Positive is right,
+                      negative left.
+```
+
+`<degrees>` is a placeholder. You type a number there, without the angle brackets. So
+`robot turn 90` turns to the right, and `robot turn -90` turns to the left.
+
+Many commands also have **options**. An option starts with two hyphens and changes what the
+command does. Type `robot photo --help` and find the option of `robot photo`. Then use it to
+take a photo of what is on the left of the robot, without turning the robot.
+
+You can't break anything when you try a command. If something is wrong or missing, the
+command tells you. For example, `robot turn` without a number answers with
+`robot turn: how many degrees?`.
+
+## [3]{.mark-todo} Read the tag by hand {#sec-cli-tag .unnumbered}
+
+Now do the first half of the mission without any AI. Type `robot home`, drive the robot to
+tag `A` at `6, 6`, and read the tag with `robot nfc read`.
+
+If the robot is close enough, the answer is `TEST-A`. That isn't the secret code. You're on a
+test drive, and the tag gives its secret code only during a mission.
+
+::: {.hint title="Which way is the tag?"}
+You can go there in two steps, first up and then to the right. Use `robot gps` to check
+where the robot is. The circle around the tag on the map shows how close it has to be.
+:::
+
+## [4]{.mark-todo} Let the agent do it {#sec-cli-mission .unnumbered}
+
+Take the prompt that solved the mission in the chapter *What is an agent?* and start a
+mission with it. You don't have to change anything, although the agent doesn't have its old
+tools anymore. Read the tool calls while the robot is on its way.
+
+In this picture, the LLM got the small prompt from that chapter again: drive 3 metres
+forward, take a photo, and come back. You can compare it with your own mission.
+
+![The agent uses the same commands as you.](images/cli-for-the-agent-tool-calls.png){width=350 fig-alt="A part of the agent panel. A marks the command robot --help with its answer, B the command robot drive 3 && robot photo, C the answers of the two commands, and D the photo of the site with a red container."}
+
+- [A]{.mark-given} The dollar sign means that the agent ran a command. The LLM didn't know
+  what `robot` can do, so it asked for help, just like you.
+- [B]{.mark-given} Here the LLM wrote two commands in one tool call. `&&` stands between them
+  and means: run the second command when the first one has worked.
+- [C]{.mark-given} The results are the same texts that you've seen in the terminal.
+- [D]{.mark-given} This time the agent took the photo, so the LLM gets it too.
+
+You've solved the mission when the green box appears.
+
+::: {.hint title="The mission failed"}
+Start it again with the same prompt, because the LLM doesn't choose the same commands every
+time. If it fails again, look at the hints in the chapter *What is an agent?* They work here
+too.
+:::
+
+## One tool for everything {#sec-cli-bash}
+
+All these tool calls use the same tool. It's called `bash`, and it's the only one that the
+agent has in this chapter. Bash is the program that reads what you type into the terminal and
+runs it. With the tool `bash`, the LLM can do that too. It writes a command, the agent runs
+it, and the text that the command prints goes back to the LLM.
+
+| What the robot should do | Tool call in the first chapter | Tool call in this chapter |
+|---|---|---|
+| Drive 3 metres | `drive` with `metres: 3` | `bash` with `robot drive 3` |
+| Take a photo | `photo` | `bash` with `robot photo` |
+| Read a tag | `nfc_read` | `bash` with `robot nfc read` |
+
+: The same work with different tools {tbl-colwidths="[30,35,35]"}
+
+That's why the LLM could do everything that you did by hand. It can also learn a new command
+in the same way as you, because it can read the help.
+
+Coding agents have a tool like this as well, so they can use the programs that are installed
+on your computer. A command can also delete files, and that's why many coding agents ask you
+before they run one.
+
+## Look back {#sec-cli-back}
+
+In the chapter *What are tokens?* you wrote down five numbers of a mission. Compare them with
+the numbers of the mission you've just solved. This mission often needs fewer model calls,
+because the LLM can put several commands into one tool call. It isn't like that every time,
+because the LLM may also decide to go in many small steps.
+
+Maybe you're asking yourself why an agent should use a CLI when the tools worked fine. Fewer
+model calls are one reason. The next chapter shows a bigger one.
+
+## Make it yours {#sec-cli-yours}
+
+- Start the mission again with the same prompt. The LLM asks for help again, although it has
+  read the list a few minutes ago. Can you explain why?
+- Write into your prompt which `robot` commands the LLM needs for the mission, and start it
+  once more. Does the LLM still ask for help? What happens to the number of model calls?
+- Send the robot to the red container by hand and take a photo of it from close up. Measure
+  the distance before you drive, so that the robot doesn't bump into it.
+
+::: {.print-hints}
+:::

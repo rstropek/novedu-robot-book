@@ -120,8 +120,8 @@ There is something else you can't see on the map. No LLM and no agent took part,
 squares didn't need a single token.
 
 ::: {.hint title="Permission denied, although you've used chmod"}
-On this robot, a script loses the permission when you change it with vim. Type
-`chmod +x square.sh` again.
+On this robot, a script loses the permission when you change it with vim or reload the page.
+Type `chmod +x square.sh` again.
 :::
 
 ::: {.hint title="Expected DONE, got EOF"}

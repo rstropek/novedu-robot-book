@@ -26,6 +26,9 @@ activities:
     robot-cli-for-the-agent:
       file: 0010-agents/0030-cli-for-the-agent-robot.yaml
       note: "Robot book: A command line for the agent (0030), GitHub-hosted"
+    robot-cli-enables-scripting:
+      file: 0010-agents/0040-cli-enables-scripting-robot.yaml
+      note: "Robot book: Scripts for the robot (0040), GitHub-hosted"
 
   # One quiz per chapter, keyed by the chapter's name.
   quizzes:
@@ -35,6 +38,9 @@ activities:
     what-are-tokens:
       file: 0010-agents/0020-what-are-tokens-quiz.yaml
       note: "Robot book: quiz What are tokens? (0020), GitHub-hosted"
+    cli-enables-scripting:
+      file: 0010-agents/0040-cli-enables-scripting-quiz.yaml
+      note: "Robot book: quiz Scripts for the robot (0040), GitHub-hosted"
 
   tutors:
     what-are-tokens-tutor:

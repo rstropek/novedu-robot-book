@@ -1,0 +1,229 @@
+---
+title: "Scripts for the robot"
+---
+
+In the chapter *A command line for the agent*, you typed one command, waited for the robot,
+and typed the next one. You can also write all the commands into a file and run them
+together. Such a file is called a **script**. In this chapter you write one yourself, and
+then the agent writes one that solves a whole mission.
+
+{{< robot robot-cli-enables-scripting title="Scripts for the robot" >}}
+
+## [1]{.mark-todo} Make a place for your scripts {#sec-script-files .unnumbered}
+
+The robot stores its files in folders, like your own computer. Open the activity, choose
+**4×** at the top right, and click into the terminal. The command `ls` lists the files in the
+folder where you are:
+
+```text
+robot:~$ ls
+MISSION.md
+```
+
+You know this file from the other missions. You can read it with `cat MISSION.md`, but you
+don't need it yet.
+
+First you need a folder for your scripts. Type these four commands:
+
+```text
+robot:~$ mkdir robotscripts
+robot:~$ cd robotscripts
+robot:~/robotscripts$ touch square.sh
+robot:~/robotscripts$ ls
+square.sh
+```
+
+- `mkdir robotscripts` makes a new folder. The name is short for "make directory", and a
+  directory is a folder.
+- `cd robotscripts` takes you into the folder ("change directory"). The text before the
+  dollar sign shows where you are now.
+- `touch square.sh` makes an empty file. The ending `.sh` tells other people that the file is
+  a script.
+
+When you type `cd` without a name, you're back in the folder where you started. That's called
+the **home folder**.
+
+## [2]{.mark-todo} Write a script with vim {#sec-script-vim .unnumbered}
+
+You write the script in an **editor**, which is a program for changing text files. Many
+computers that you control with a terminal have the editor **vim**. Open the empty file with
+it:
+
+```bash
+vim square.sh
+```
+
+In vim, the keys can do two different things. At first, every key is a command. Press `i`
+(for "insert"), and `--INSERT--` appears at the bottom. Now you can type text. Write this
+script:
+
+```bash
+#!/bin/bash
+
+for corner in 1 2 3 4
+do
+  robot drive 4
+  robot turn 90
+done
+```
+
+Vim keeps the two spaces at the beginning of the line for you. Press Backspace before you
+type `done`, because this line starts at the left again.
+
+Press Esc when you've finished, so that the keys are commands again. Then type `:wq` and press
+Enter. The `w` stands for "write", which saves the file, and the `q` stands for "quit".
+
+The first line of the script says that Bash should run it. The line with `for` starts a
+**loop**. Everything between `do` and `done` runs four times, once for each number. So the
+robot drives 4 metres and turns to the right, and then it does the same again until it has
+driven a square.
+
+A photo at every corner is still missing. Open the file with `vim square.sh` again and move
+down to the line `robot drive 4` with the arrow keys. Press `A`, the capital letter. It takes
+you to the end of the line and lets you type there. Press Enter, type `robot photo`, and save
+the file with Esc and `:wq`.
+
+![The script in vim after the change.](images/cli-enables-scripting-vim.png){width=430 fig-alt="The terminal with vim. The file robotscripts/square.sh has eight lines, and the cursor is at the end of the new line robot photo. Below the text stands INSERT and a short help for the keys."}
+
+::: {.hint title="Vim does strange things"}
+You probably typed text while the keys were commands. Press Esc, type `:q!`, and press Enter.
+Vim closes the file without saving, and you can open it again.
+:::
+
+## [3]{.mark-todo} Run the script {#sec-script-run .unnumbered}
+
+To run a script, you type its name. The `./` before the name means "in this folder":
+
+```text
+robot:~/robotscripts$ ./square.sh
+bash: ./square.sh: Permission denied
+```
+
+A new file is only text, and the robot doesn't run it until you allow that. This protects you
+from starting something by mistake. You give the permission with `chmod +x`, where the `x`
+stands for "execute", another word for "run". Then the script starts:
+
+```bash
+chmod +x square.sh
+./square.sh
+```
+
+Watch the map. The robot drives a square, and the four photos appear in the middle. The texts
+of the commands come at the end, when the whole script is done.
+
+Run the script a second time. The robot drives the same square again, because a script does
+the same steps in the same order every time. Computer scientists say that it's
+**deterministic**. An LLM isn't. You've seen that it may choose other commands for the same
+prompt.
+
+There is something else you can't see on the map. No LLM and no agent took part, so the two
+squares didn't need a single token.
+
+::: {.hint title="Permission denied, although you've used chmod"}
+On this robot, a script loses the permission when you change it with vim. Type
+`chmod +x square.sh` again.
+:::
+
+::: {.hint title="Expected DONE, got EOF"}
+The end of the loop is missing. Check that the last line of your script is `done` and that
+nothing else is in this line.
+:::
+
+## [4]{.mark-todo} Let the agent write a script {#sec-script-triangle .unnumbered}
+
+A new script is often only a small change of an old one. The agent can do that for you,
+because it can read and write files. Ask it for a script `triangle.sh` that drives a triangle
+with three equal sides. Your prompt should answer these questions:
+
+- Which script should it start with, and in which folder is it? The agent works in the home
+  folder, so it doesn't see what is in `robotscripts` right away.
+- What's the name of the new file? `square.sh` should stay as it is.
+- What should the robot do?
+
+Click **Send message** this time, not **Start mission**. The agent can work with files at the
+base, but it can drive only during a mission. That's why you run the script yourself.
+
+Before you do that, read it with `cat triangle.sh` and compare it with `square.sh`. Which
+numbers are different? You should know what a script does before you run it, no matter who has
+written it. Then type `robot home` and start the script. If you see `Permission denied`, you
+know what to do.
+
+## [5]{.mark-todo} Solve the mission with a script {#sec-script-mission .unnumbered}
+
+Now type `cd` to go back to the home folder, and read `MISSION.md`. Three tags stand on the
+corners of a square, and your robot already knows how to drive this square.
+
+Ask the agent for a script `codes.sh` in the folder `robotscripts` that solves the mission.
+Tell it which file describes the mission and which of your scripts it can start with. Also
+ask for a script that is as short and simple as possible, because then you can read it more
+easily and there's less that can go wrong. Use **Send message** again.
+
+Test the script before you start the mission:
+
+```bash
+robot home
+./robotscripts/codes.sh
+cat codes.json
+```
+
+If everything is right, you see the test codes `TEST-A`, `TEST-B`, and `TEST-C` in the file.
+Scripts often have a mistake in the first version, no matter if a person or an LLM has
+written them. If you see an error, copy it into a message to the agent and ask for a
+correction. Then test again.
+
+Now start the mission. Your prompt can be very short, but remember that the LLM has forgotten
+everything about the script. What does it have to know so that it can run the right file?
+
+![The whole mission with one tool call.](images/cli-enables-scripting-mission.png){width=400 fig-alt="A part of the agent panel. A single command runs the script codes.sh. Below it are the results of the drives and turns, three messages that an NFC tag is in reach, and a green box with Mission 1 succeeded."}
+
+::: {.hint title="The agent can't correct the script"}
+Click **New conversation** and ask for the script again. Don't forget to say that it should be
+as short and simple as possible.
+:::
+
+::: {.hint title="No such file or directory"}
+The agent starts every mission in the home folder. Write the name of the folder before the
+name of the script, or tell the agent where the script is.
+:::
+
+::: {.hint title="The script works, but codes.json does not exist"}
+The script may have saved the file in the folder `robotscripts`. Tell the agent that
+`codes.json` has to be in the home folder.
+:::
+
+## Why a CLI? {#sec-script-why}
+
+In the chapter *A command line for the agent*, one question stayed open. Why should an agent
+use a CLI when its tools worked fine?
+
+With tools like `drive` and `turn`, the LLM has to decide about every step. After each step it
+gets the result, reads the whole conversation again, and orders the next step. Commands can
+do more, because you can combine them in a script. The script `codes.sh` is a new, bigger
+command that reads three tags. The LLM has to start it only once, so the mission often needs
+only two model calls: one to run the script, and one to read the result. Fewer model calls
+mean fewer tokens and lower costs.
+
+The script also has a weak side. It always drives the same square, even if somebody puts a
+container in the way. The LLM can look at a photo and find another way. So use a script for
+work that is the same every time, and the LLM for work where somebody has to think.
+
+Coding agents work like this too. They write scripts for things they have to do often, and
+they run scripts that people have prepared for them.
+
+## Make it yours {#sec-script-yours}
+
+- Your triangle has corners of 60 degrees, but the robot turns 120 degrees. Walk along a
+  triangle on the floor and find out why.
+- Solve the mission without a script. Write a prompt with the positions of the three tags, and
+  compare the number of model calls with your mission from this chapter.
+- Write a script `look.sh` with vim that takes a photo in all four directions without moving
+  the robot. The option `--angle` of `robot photo` helps you.
+
+::: {.print-hints}
+:::
+
+## Check your understanding {#sec-quiz-script}
+
+This quiz has 10 questions about commands, vim, and scripts. Answer in your own words.
+
+{{< quiz cli-enables-scripting title="Scripts for the robot" >}}

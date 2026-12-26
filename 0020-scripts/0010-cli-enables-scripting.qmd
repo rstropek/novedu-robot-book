@@ -193,13 +193,24 @@ The script may have saved the file in the folder `robotscripts`. Tell the agent 
 In the chapter *A command line for the agent*, one question stayed open. Why should an agent
 use a CLI when its tools worked fine?
 
-With tools like `drive` and `turn`, the LLM has to decide about every step. After each step it
-gets the result, reads the whole conversation again, and orders the next step. Commands can
-do more, because you can combine them in a script. The script `codes.sh` is a new, bigger
-command that reads three tags. The LLM has to start it only once, so the whole mission often needs
-just one tool call. Without the script, it takes six or more. With fewer tool calls, the LLM
-reads the conversation less often, so the mission needs fewer tokens and costs less. The
-mission in the picture needed 1,559 tokens. Without a script, it often needs more than 7,000.
+The picture shows your mission in two ways. The robot does the same steps in both of them, but
+the LLM and the agent don't send the same number of messages.
+
+![The same mission without and with a script. Blue arrows are tool calls, brown arrows are results.](images/cli-enables-scripting-tool-calls.svg){width=600 fig-alt="Two diagrams next to each other, each with the LLM and the agent. On the left, without a script, the LLM sends a tool call for every step: drive 4, nfc read, turn 90, and so on, and gets a result back each time. That makes 11 tool calls. On the right, with a script, the LLM sends one tool call, codes.sh. The agent runs the same 11 steps without the LLM and sends back one result."}
+
+On the left, the LLM uses tools like `drive` and `turn`, so it has to decide about every step.
+After each step it gets the result, reads the whole conversation again, and orders the next
+step.
+
+On the right, the commands are combined in a script. The script `codes.sh` is a new, bigger
+command that reads three tags. The LLM has to start it only once, and the agent does all the
+steps without asking the LLM again.
+
+With a CLI, the LLM can also put a few commands into one tool call without a script. Then the
+mission takes fewer than 11 tool calls, but usually still six or more. With only one tool
+call, the LLM reads the conversation less often, so the mission needs fewer tokens and costs
+less. The mission in the screenshot above needed 1,559 tokens. Without a script, it often
+needs more than 7,000.
 
 The script also has a weak side. It always drives the same square, even if somebody puts a
 container in the way. The LLM can look at a photo and find another way. So use a script for

@@ -1,7 +1,8 @@
 # For teachers {.unnumbered}
 
 The robot activity teaches students to write instructions for an AI agent. This chapter
-explains why it uses a robot for that and how the exercises are built.
+explains why it uses a robot for that, how the exercises are built, and which technical skills
+they train.
 
 ## Why a robot
 
@@ -41,9 +42,9 @@ there.
 
 ## Technical skills
 
-The exercises also train skills that students need outside of this book. They work with a real
-command line, and they read and change real scripts. The robot gives them a reason to do it, and
-they see on the map if a command or a script does what they wanted.
+The exercises also train skills that students need outside of this book. They use a
+command line with the usual Linux commands, and they read, change, and write scripts. The robot
+gives them a reason to do it, and they see on the map if a script does what they wanted.
 
 | Skill | What students practice | Chapter |
 |---|---|---|

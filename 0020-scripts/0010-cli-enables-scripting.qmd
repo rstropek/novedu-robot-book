@@ -221,8 +221,9 @@ they run scripts that people have prepared for them.
 
 ## Make it yours {#sec-script-yours}
 
-- Your triangle has corners of 60 degrees, but the robot turns 120 degrees. Walk along a
-  triangle on the floor and find out why.
+- Look at `triangle.sh` again. Each corner of the triangle has an angle of 60 degrees, but the
+  script turns the robot by 120 degrees. Walk along a triangle on the floor, and watch how far
+  you have to turn at each corner. Can you explain the 120 degrees?
 - Solve the mission without a script. Write a prompt with the positions of the three tags, and
   compare the number of tool calls with your mission from this chapter.
 - Write a script `look.sh` with vim that takes a photo in all four directions without moving

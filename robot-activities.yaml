@@ -39,6 +39,9 @@ activities:
     robot-from-bash-to-javascript:
       file: 0020-scripts/0030-from-bash-to-javascript-robot.yaml
       note: "Robot book: The box with four words (0020/0030), GitHub-hosted"
+    robot-agents-md:
+      file: 0020-scripts/0040-agents-md-robot.yaml
+      note: "Robot book: Four words, four missions (0020/0040), GitHub-hosted"
     robot-typescript:
       file: 0030-advanced/0010-typescript-on-your-computer-robot.yaml
       note: "Robot book: Two walls (0030/0010), GitHub-hosted"

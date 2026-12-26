@@ -99,6 +99,34 @@ tutor:
 
 Then send the tutor your numbers together with your answers, and ask whether you're right.
 
+## [4]{.mark-todo} The token competition {#sec-tokens-competition .unnumbered}
+
+Now you know where the tokens come from, so you can try to save them. Do that as a competition
+with your class or with a friend: **Who solves the mission with the fewest tokens?** The same
+mission can take fewer than 10,000 tokens or more than 80,000. It depends on the prompt, and also
+on a bit of luck.
+
+These are the rules:
+
+1. Everybody plays the activity *What is an agent?* from the last chapter.
+2. Only a mission with the green box **succeeded** counts.
+3. The number next to **Tokens** decides. If two people have the same number, the one with fewer
+   tool calls wins.
+4. Everybody has five attempts, and the best one counts. The LLM works in a slightly different way
+   each time, even with the same prompt.
+
+Write down your prompt and your numbers after every attempt. Change only one thing at a time,
+because then you can see what helped. Think about these questions before you start:
+
+- Is the shortest prompt the best one? What does the LLM do when a piece of information is missing?
+- Which tool calls in your last mission were not necessary?
+- What could you tell the LLM so that it doesn't have to find it out itself?
+
+At the end, compare the winning prompt with the others. What does it say that the others don't?
+
+You can repeat this competition in every chapter of the book. You'll learn new ways to save tokens,
+so keep your best number.
+
 ## Check your understanding {#sec-quiz-tokens}
 
 This quiz has eight questions about tokens, chats, and the cache. Answer in your own words.

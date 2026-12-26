@@ -1,0 +1,165 @@
+---
+title: "AGENTS.md: instructions for every mission"
+---
+
+In the last chapters, you explained `goto.sh` or `goto.js` to the agent in every prompt, because
+the agent forgets everything when a mission starts. In this chapter, you write such explanations
+into a file with the name `AGENTS.md`. The agent gets this file automatically in every mission, so
+your prompts can become very short.
+
+{{< robot robot-agents-md title="Four words, four missions" >}}
+
+## [1]{.mark-todo} Two missions with full prompts {#sec-agents-full .unnumbered}
+
+Open the activity and choose **4×** at the top right. Four NFC tags stand on the site, and each of
+them holds one word. The robot can visit only one tag in each mission, so you need four missions
+to collect all words. They belong in the file `words.json`. Read the details with
+`cat MISSION.md`, and look at the files with `ls`. The script `goto.js` from the last chapter is
+already there.
+
+Start with tag A. Your prompt should answer these questions:
+
+- Where is the tag, and how does the agent drive there?
+- What should it do at the tag?
+- In which file should it save the word, and in which format?
+- Where is the base?
+
+At the end you see **Mission failed**, because three words are still missing. That's fine. Type
+`cat words.json` and check that the word is in the file.
+
+Then send the robot to tag B. The files stay on the robot between two missions, but the agent
+doesn't remember that there was a first mission. Think about what that means for `words.json`, and
+change your prompt before you start.
+
+Look into the file again. Are both words there? If only the second word is left, the agent has
+written a new file over the old one. It couldn't know that the old word was important, because your
+prompt didn't say it. Improve the prompt, and repeat the missions until you have both words.
+
+## [2]{.mark-todo} Try a short prompt {#sec-agents-short .unnumbered}
+
+Compare your two prompts. Most of the text is the same, and only the tag and its position are
+different. What happens if you write only the part that changes? Try it with this prompt:
+
+```text
+Fetch the word of tag C at 13/13.
+```
+
+Read in the chat what the agent does. It doesn't know your script, so it tries to find out how the
+robot works. It may even read the word. But it doesn't know that the word belongs in
+`words.json`. Check the file when the mission is over. If the robot doesn't come back, cancel the
+mission.
+
+## [3]{.mark-todo} Write your AGENTS.md {#sec-agents-write .unnumbered}
+
+Now give the agent the missing part in a file. Make sure that you're in the home folder, and create
+the file with vim. The name has to be written exactly like this, with capital letters:
+
+```bash
+vim AGENTS.md
+```
+
+Write down what the agent should know in every mission. Use short sentences or a list. You find
+most of it in your prompts for tags A and B. Leave out what changes from mission to mission, such as
+the position of the tag.
+
+You don't have to tell the agent about this file. The program on the robot looks for it and sends its
+text to the LLM, together with your prompt. That's different from `MISSION.md`, which nobody reads
+until you mention it. Many coding agents for programmers look for a file with this name, too.
+
+Test the file at the base before you start a mission. Write this message and click **Send message**:
+
+```text
+How do you drive to a position, and what do you do with the word of a tag?
+```
+
+The answer should contain your own instructions. If something is missing or wrong, change the file
+and ask again.
+
+## [4]{.mark-todo} The short prompt again {#sec-agents-again .unnumbered}
+
+Start a mission with the same short prompt as before:
+
+```text
+Fetch the word of tag C at 13/13.
+```
+
+This time, the agent uses your script right away, saves the word, and comes back. Compare the tokens
+and the tool calls with the first attempt. Then look into `words.json`. It should hold three words
+now.
+
+The prompt and the file share the work. The **prompt** says what this mission is about.
+**`AGENTS.md`** says what's true in every mission, for example how the scripts work and where the
+results belong.
+
+## [5]{.mark-todo} A mistake in the file {#sec-agents-wrong .unnumbered}
+
+The agent trusts your file. Find out what that means, and put a mistake into it on purpose. Open
+`AGENTS.md` again and write that the base is at 6/0. Then send the robot to tag D with a short prompt.
+
+Watch the map at the end of the mission. This is a mission to tag C with the same mistake:
+
+![The agent says that it has returned to the base. The map shows where the robot really is.](images/agents-md-wrong-base.png){fig-alt="On the left, the agent panel. The agent ran node goto.js 6 0, the script answered Arrived at 6.03/-0.01, and the agent writes that it added the word to words.json and returned to the base. On the right, the map. The robot stands at 6/0, outside the base."}
+
+The agent reports that everything went well. It drove to the place that your file calls the base, so
+it can't notice the mistake. You can see it, because the mission doesn't end. Click **Cancel mission**
+and then **End mission**.
+
+In a real project, nobody writes such a mistake on purpose. It happens when something changes and
+nobody updates the file. A script gets a new name, or the results move to another folder. So when
+an agent does something strange in every mission, check `AGENTS.md` first.
+
+Correct the position of the base before you go on.
+
+## [6]{.mark-todo} Your exercise: missions without a prompt {#sec-agents-empty .unnumbered}
+
+In your very first mission, you clicked **Start mission** without writing anything, and the robot
+stayed at the base. Now you can change that. Delete the words, so that you start from the beginning:
+
+```bash
+rm words.json
+```
+
+Then improve `AGENTS.md` until the robot collects all four words in four missions, and you don't write
+a single message. You only click **Start mission** four times. As always, the book doesn't tell you
+the solution, but these questions help you:
+
+- What is the task of the agent when it gets no message?
+- Where does it find the positions of the tags?
+- It doesn't remember the last mission. How can it find out which tag comes next?
+- What should it do when all four words are there?
+
+You've solved the exercise when the fourth mission ends with a green box.
+
+::: {.hint title="The robot visits the same tag again"}
+At the start of a mission, the agent knows only `AGENTS.md`. But it can look into the other files on
+the robot. What can `words.json` tell it if the robot always visits the tags in the same order?
+:::
+
+::: {.hint title="The agent says that it has nothing to do"}
+Your file explains how the agent works, but it doesn't give it a task. Write clearly what it should
+do in every mission.
+:::
+
+## Look back {#sec-agents-back}
+
+You now have three places for your knowledge, and each of them has its own job:
+
+- A **script** does the steps that have to work the same way every time.
+- **`AGENTS.md`** tells the agent what it should always know, for example that this script exists.
+- The **prompt** says what you want this time.
+
+Keep `AGENTS.md` short. The LLM reads it again with every tool call, so each sentence costs tokens.
+Long files also hide the important parts. Ask yourself for every sentence whether a mission would go
+wrong without it.
+
+## Make it yours {#sec-agents-yours}
+
+- Rename your script with `mv goto.js drive.js` and don't change `AGENTS.md`. Does the agent still
+  find the way? How many more tool calls does it need?
+- Who in your class has the shortest `AGENTS.md` that still solves the exercise? Count the characters
+  with `wc -m AGENTS.md`.
+- Let the agent keep a diary. After every mission, it should add one line to `diary.txt` about what
+  it did and what was difficult. Then ask it at the base what it learned.
+
+::: {.print-hints}
+:::

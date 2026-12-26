@@ -2,14 +2,14 @@
 title: "TypeScript on your own computer"
 ---
 
-In the last chapter, `goto.js` drove in a straight line, and when something was in the way, it
-gave up. In this chapter, you write a better script. It brings the robot to any position on the
-map, and it drives around the walls that stand in between.
+In the chapter about JavaScript, `goto.js` drove in a straight line, and when something was in the
+way, it gave up. In this chapter, you write a better script. It brings the robot to any position on
+the map, and it drives around the walls that stand in between.
 
 This is a chapter for advanced students. You leave Novedu for a while and work on your own
 computer, with an editor, automated tests, and a coding agent that helps you. When your script
-works, you bring it to the robot and use it in a mission. You should have finished the chapter
-about JavaScript before you start, and you'll need more than one session for this one.
+works, you bring it to the robot and use it in a mission. You should have finished the part
+*Scripts for agents* before you start, and you'll need more than one session for this one.
 
 ## Why not write it in Novedu? {#sec-ts-why}
 
@@ -62,8 +62,8 @@ npm pkg set scripts.check="tsc" scripts.test="vitest run"
 npm pkg set scripts.build="robot-build src/main.ts dist/goto.js"
 ```
 
-The fifth command installs four packages. `@novedu/robot` is the library that you know from the
-last chapter, together with the simulated robot. `typescript` checks your types, and `vitest` runs
+The fifth command installs four packages. `@novedu/robot` is the library that you know from
+`goto.js`, together with the simulated robot. `typescript` checks your types, and `vitest` runs
 your tests. `@types/node` tells the editor about parts of Node.js such as `process.argv`. The last
 two commands give short names to the tools, so that you can write `npm test` later. While `npm`
 installs the packages, it may print warnings. Only lines with `npm error` are a problem.
@@ -257,8 +257,9 @@ When you run `npm test`, one test passes and two fail. That's how it should be, 
 can't do it yet.
 
 Now you need a plan, and it has to come from you. Pi knows the project and the library. But if you
-only write that the tests should pass, it asks you how the robot should get around the wall. Start with the wall across the way. Draw it on
-paper and move an eraser around it as your robot. These facts help you:
+only write that the tests should pass, it asks you how the robot should get around the wall. Start
+with the wall across the way. Draw it on paper and move an eraser around it as your robot. These
+facts help you:
 
 - The robot doesn't know where the walls are. It has to find them with `robot.distance()`.
 - The sensor measures from the center of the robot, up to 5 metres. With
@@ -301,6 +302,11 @@ wall across the way still has to work, too.
 Whenever one more test passes, keep a copy of `src/goto.ts`, or make a commit if you know Git. Some
 changes make things worse. Then go back to your copy, start a new conversation with `/new`, and
 describe the step in a different way.
+
+Do you write some sentences to Pi again and again? Pi reads a file `AGENTS.md`, too, if you put it into
+the folder `robot-scripts`. Write your rules for the project into it, for example that Pi should
+explain every change in one sentence. Pi reads the file when it starts, so start Pi again after
+you've changed it.
 
 ::: {.hint title="The robot says that the way is free, but then it bumps into the wall"}
 The sensor measures along a thin line, and the robot is wider than that. How could it find out if
@@ -365,7 +371,7 @@ If the robot gets stuck, don't repair the script in Novedu. Write a test with a 
 place, and improve `src/goto.ts` until the test passes. Then build and upload again.
 
 When the drives work, let the robot's agent do the whole mission. It can't know your script, so
-your prompt has to explain it. Think about these questions:
+you have to explain it, in your prompt or in an `AGENTS.md` on the robot. Think about these questions:
 
 - How does the agent start the script, and what does it do about walls?
 - What does the script print, and how does the agent notice that the robot hasn't arrived?

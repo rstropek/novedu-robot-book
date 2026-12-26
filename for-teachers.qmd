@@ -34,6 +34,7 @@ there.
 | Taking another point of view | find out what the agent can't know |
 | Debugging | trace a failure in the log back to its cause |
 | Judging AI critically | compare what the agent reports with what the check says |
+| Writing things down | decide what belongs in `AGENTS.md` and what in the prompt |
 | Dividing up work | decide what the model does and what a script does |
 
 : What students learn and where they practice it {tbl-colwidths="[40,60]"}

@@ -1,0 +1,199 @@
+---
+title: "Combining CLI and agents"
+---
+
+In the chapter *Scripts for the robot*, a single script solved the whole mission, and the LLM
+only had to start it. So why do we need an AI at all? In this chapter you solve a mission
+where you can't write down the way before the robot starts. You need a script that drives and
+an LLM that decides where to go.
+
+{{< robot robot-combining-cli-and-agents title="Follow the trail" >}}
+
+## [1]{.mark-todo} Look at the mission {#sec-combine-mission .unnumbered}
+
+Open the activity, choose **4×** at the top right, and read the mission with
+`cat MISSION.md`. The robot has to visit three NFC tags, but the map shows only tag A at 4/6.
+This position means that the tag is 4 metres to the right of the base and 6 metres up.
+
+The other two tags stand somewhere on the site. Tag A tells the robot where to go next, and
+the second tag sends it on to the third. A script like `codes.sh` can't solve this mission,
+because you would have to write all the positions into it, and you don't know them yet.
+
+## [2]{.mark-todo} Write a script to the first tag {#sec-combine-first .unnumbered}
+
+You do know the way to tag A, so start with that. Make a folder `robotscripts`, go into it,
+and write a script `first-tag.sh` with vim. It should drive the robot from the base to tag A,
+first up and then to the right. You need only `robot drive` and `robot turn` for that.
+
+Give the script the permission to run with `chmod +x`, and test it. Then read the tag:
+
+```text
+robot:~/robotscripts$ ./first-tag.sh
+drove 6.0 m
+turned 90 degrees
+drove 4.0 m
+robot:~/robotscripts$ robot nfc read
+TEST-A
+```
+
+If you see `TEST-A`, the robot is close enough to the tag. In a test drive, a tag answers only
+with a test code. You'll see its real text during the mission.
+
+## [3]{.mark-todo} Make the script work for every position {#sec-combine-goto .unnumbered}
+
+Your script always drives to 4/6, because the numbers are written in it. For the other tags
+you need a script that you can tell where to go. It should work like this:
+
+```bash
+./goto.sh 4 6
+./goto.sh -3 2
+```
+
+The values after the name of the script are called **parameters**. You already know them from
+other commands. In `robot drive 6`, the 6 is a parameter too.
+
+The new script has to calculate in which direction the target is and how far away it is. This
+needs some mathematics, and an LLM can write that for you. Ask the agent for the script
+`goto.sh` and use **Send message**. Your prompt should answer these questions:
+
+- Which script should it start with, and in which folder is it?
+- Which parameters does the new script get, and in which order?
+- Where can the robot be when the script starts? Your own script works only when the robot
+  stands at the base and looks up. During the mission, the robot will also start at a tag.
+- How long and how difficult may the script be? You want to read it in the next step.
+
+## [4]{.mark-todo} Read the new script {#sec-combine-read .unnumbered}
+
+Look at the script with `cat goto.sh`. An LLM writes it a little differently every time, but
+you should find these parts:
+
+- **`$1` and `$2`** stand for the parameters. When you type `./goto.sh 4 6`, Bash puts the 4
+  in the place of `$1` and the 6 in the place of `$2`.
+- **`robot gps` and `robot compass`** tell the script where the robot is and in which direction
+  it looks. That's why the script can start anywhere.
+- **The calculation** is often one long line with the command `awk`. It finds the angle and the
+  distance. You don't have to understand every detail of it.
+- **`robot turn` and `robot drive`** move the robot. In your script, a number came after each of them.
+  Now there is something like `"$turn"`. This is a **variable**, a name for a value that the
+  script has calculated before.
+
+If you want to know more about a line, ask the agent to explain it.
+
+## [5]{.mark-todo} Test it by hand {#sec-combine-test .unnumbered}
+
+Don't let the agent use the script on a mission before you have tested it. Start at the base
+and drive to the first tag:
+
+```text
+robot:~/robotscripts$ robot home
+robot:~/robotscripts$ ./goto.sh 4 6
+turned 33 degrees
+drove 7.2 m
+robot:~/robotscripts$ robot gps
+4.00,6.01
+```
+
+The position from `robot gps` should be the same as your parameters. A difference of 0.1
+metres doesn't matter, because the robot can read a tag from a distance of 1.5 metres.
+
+Now drive to `-3 2`, and then to `0 0`, without `robot home` in between. These drives are the
+more important test, because the robot doesn't start at the base and doesn't look up. Check
+the position after each one.
+
+::: {.hint title="The script shows an error, or the robot ends in the wrong place"}
+Tell the agent which command you typed, what you saw, and what should have happened. Copy the
+error into your message if there is one. Then ask for a correction and test again.
+:::
+
+## [6]{.mark-todo} Follow the trail {#sec-combine-trail .unnumbered}
+
+Now the agent can use your script. The prompt for this mission is different from the ones you
+wrote before. You can't list the places, so you have to describe what the robot should do at
+every tag, no matter where the tag is. Answer these questions in your prompt:
+
+- Which script should the agent use for driving? In which folder is it, and what are its
+  parameters?
+- Where is the first tag?
+- What should the agent do at each tag?
+- How does it know that the trail is over?
+- What should it write into `data.json`, and when? Before the robot drives back is a good
+  moment, because the mission can end as soon as the robot is at the base.
+
+Start the mission. The map still doesn't show the two hidden tags, but it draws the way of the
+robot, so you can see where they are.
+
+![The robot has followed the trail. The corners of its way on the right are the hidden tags.](images/combining-cli-and-agents-map.png){width=270 fig-alt="The map after the mission. A dashed line goes from the base to tag A at 4,6, on to a corner at 12,10, straight down to a corner at 12,3, and back to the base. Only tag A has a sign on the map."}
+
+Read in the agent panel what the tags said. The first one gives a position, but the second one
+describes the way in words. The LLM had to work out the position before it could run your
+script.
+
+::: {.hint title="The agent says that it saved the words, but the mission failed"}
+Look at the last command that wrote into `data.json`, and check the file with
+`cat data.json`. Sometimes the last word is missing, although the agent says that everything
+is saved. Tell it more exactly when it should write the file.
+:::
+
+## Why both? {#sec-combine-why}
+
+The script and the LLM did different parts of the work in this mission.
+
+Driving to a position is the same calculation every time. The script does it in the same way
+at every tag, and you've tested it. Without the script, the LLM has to calculate every turn
+and every distance during the mission. It often gets there too, but it needs more tool calls
+and about twice as many tokens.
+
+Reading the tags is different, because nobody knew what they would say. A script can only
+handle a text when its author knows before what the text looks like. The LLM understood both
+ways of describing a position, and it also understood when it was time to go home.
+
+Combine them like that in your own projects. Put the steps that have to work the same way
+every time into a script, and let the LLM decide when to run it and with which parameters.
+
+## [7]{.mark-todo} Your exercise: the billboard at night {#sec-combine-night .unnumbered}
+
+You solve the last mission of this chapter on your own. The book asks a few questions, but it
+doesn't tell you the solution.
+
+{{< robot robot-combining-cli-and-agents-night title="The billboard at night" >}}
+
+It's night, and there is a billboard on the site. Its text is on the side that looks away from
+the base, so the robot has to drive around the billboard and take a photo.
+The text holds the first word and the position of an NFC tag. The tag holds the second word
+and tells the robot what to do next. Read `MISSION.md` for the details.
+
+![The billboard from the side of the base. The text is on the other side.](images/combining-cli-and-agents-billboard.png){width=430 fig-alt="A photo by the robot at night. The light of the robot shines on the empty back of a billboard with two posts. The rest of the site is dark, with stars and the moon in the sky."}
+
+The robot has a light in this activity. `robot light 0` switches it on, and
+`robot light --help` tells you more.
+
+Every activity has its own files, so `goto.sh` isn't on this robot yet. You can take it with
+you:
+
+1. Open *Follow the trail* and click **Download** above the terminal. You get a ZIP file with
+   all files of the robot.
+2. Unpack the ZIP file on your computer.
+3. Open *The billboard at night*, click **Upload**, and choose `goto.sh`. The file is now in the
+   home folder. It has lost the permission to run, so you need `chmod +x` again.
+
+Think about these questions before you write your prompt:
+
+- `goto.sh` drives in a straight line. What does it know about the billboard?
+- Which parts of the mission can the script do, and where does the LLM have to look and decide?
+- What does the robot need for a photo with a text that you can read?
+
+Use test drives to find the answers, because you can drive to the billboard and take photos by
+hand. If a mission fails, look in the chat for the first step that went wrong, and change your
+prompt there.
+
+## Make it yours {#sec-combine-yours}
+
+- Follow the trail without `goto.sh`. Tell the agent in your prompt that it must not use the
+  script, and compare the tokens and the tool calls.
+- Run `./goto.sh 4` with only one parameter. Then ask the agent to change the script so that it
+  prints a helpful message when a parameter is missing.
+- At every tag, the agent runs your script and then reads the tag. Put both into one script and
+  find out if the mission needs fewer tool calls.
+
+::: {.print-hints}
+:::

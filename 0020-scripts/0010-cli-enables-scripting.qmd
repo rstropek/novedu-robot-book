@@ -1,5 +1,7 @@
 ---
 title: "Scripts for the robot"
+aliases:
+  - /0010-agents/0040-cli-enables-scripting.html   # the address before the chapter moved
 ---
 
 In the chapter *A command line for the agent*, you typed one command, waited for the robot,

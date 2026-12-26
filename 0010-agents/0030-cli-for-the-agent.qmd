@@ -162,7 +162,7 @@ because the LLM can put several commands into one tool call. It isn't like that 
 because the LLM may also decide to go in many small steps.
 
 Maybe you're asking yourself why an agent should use a CLI when the tools worked fine. Fewer
-tool calls are one reason. The next chapter shows a bigger one.
+tool calls are one reason. The chapter *Scripts for the robot* shows a bigger one.
 
 ## Make it yours {#sec-cli-yours}
 

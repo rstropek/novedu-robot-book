@@ -21,7 +21,10 @@ book:
         - 0010-agents/0010-what-is-an-agent.qmd
         - 0010-agents/0020-what-are-tokens.qmd
         - 0010-agents/0030-cli-for-the-agent.qmd
-        - 0010-agents/0040-cli-enables-scripting.qmd
+    - part: "Scripts for agents"
+      chapters:
+        - 0020-scripts/0010-cli-enables-scripting.qmd
+        - 0020-scripts/0020-combining-cli-and-agents.qmd
     - for-teachers.qmd     # always last
   page-footer:
     left: "© 2026 Rainer Stropek"

@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-combining-cli-and-agents
+title: Follow the trail
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  Three NFC tags form a trail. The map shows only the first one, tag A at 4/6.
+  Each tag holds a code word (its data) and tells you what to do next.
+
+  Make the robot follow the trail, come back to the base and bring the
+  three code words along as a JSON array in the file `data.json`:
+
+      ["first word", "second word", "third word"]
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: high
+
+# The LLM has only the tool `bash`. It controls the robot with the command `robot`.
+robot_access: [cli]
+turn_on_spot: true
+mission_minutes: 10
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-5, -5], to: [20, 20] }
+  # No obstacles: this exercise is about finding the way from tag to tag.
+  tags:
+    A: { at: [4, 6], text: "Data: OTTER; next tag: 12/10" }
+    # The map leaves out these two, so only the tag before tells where they are.
+    # B says it in another way, so that the LLM has to work out the position.
+    B: { at: [12, 10], hidden: true, text: "Data: MAPLE; the next tag is 7 metres south of this one" }
+    C: { at: [12, 3], hidden: true, text: "Data: COMET; back to base" }
+
+goal:
+  - file: data.json
+    array_contains: [OTTER, MAPLE, COMET]

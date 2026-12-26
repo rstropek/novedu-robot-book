@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/quizzes/quiz-yaml.schema.json
+# Quiz for the book chapter "Scripts for the robot"
+# (0020-scripts/0010-cli-enables-scripting.qmd). It also covers the chapter
+# "A command line for the agent" (0010-agents/0030-cli-for-the-agent.qmd).
+
+id: cli-enables-scripting-quiz
+name: "Quiz: Scripts for the robot"
+title: "Check your understanding: scripts for the robot"
+description: |
+  Ten short questions about commands, the editor vim, and scripts. Answer in
+  your own words. There are no answer options to pick from, and this quiz is
+  anonymous: it's here for you, so you can see what you already understand
+  and what you should try again in the terminal. One or two sentences are
+  enough for most answers, and answering in German is fine too.
+
+llm:
+  model: openai/gpt-6-luna
+  provider: OpenRouter
+  reasoning: medium
+
+fragment_files:
+  - id: shared
+    url: "../robot-quiz-fragments.yaml"
+instructions: |
+  {{fragment "shared.quiz_context"}}
+
+discussion:
+  instructions: |
+    {{fragment "shared.discussion_frame"
+      example="robot drive 4"
+      scope="after the fourth chapter of the robot book"
+      knows=(array
+        "the LLM runs in a data center, the agent is a program on the robot that carries out tool calls and sends the results back"
+        "every tool call means another request to the LLM, and each request costs tokens"
+        "the command `robot` with `drive`, `turn`, `photo`, `gps`, `compass`, `distance`, `nfc read`, and `home`, and `--help` for the help of a command"
+        "the agent can have the tool `bash`, which runs any command in the terminal"
+        "`ls`, `cat`, `mkdir`, `cd`, `touch`, and the home folder"
+        "vim: `i` and `A` to type text, Esc to go back to commands, `:wq` to save and quit, `:q!` to quit without saving"
+        "`chmod +x` gives the permission to run a script, `./` means in this folder"
+        "a loop with `for`, `do`, and `done`"
+        "a script does the same steps every time and needs no LLM; an LLM may choose other steps for the same prompt")
+      not_yet=(array
+        "the file `AGENTS.md`"
+        "shell variables, conditions, pipes, and the numbers for `chmod`"
+        "Python, JavaScript, or Git"
+        "MCP or agent frameworks")}}
+
+questions:
+  - id: ask-for-help
+    title: "A command you don't know"
+    question: |
+      You want to use `robot photo`, but you don't know which options it has.
+      What do you type to find out?
+    evaluation: |
+      Expected: `robot photo --help`.
+      Required: the command together with `--help` or `-h`. `robot help photo`
+      also works. Small typing mistakes don't matter.
+      Partial: says to ask for help or names `robot --help` or only `--help`,
+      but not the help of `robot photo`.
+      Incorrect: names nothing that shows the help.
+
+  - id: mkdir-and-cd
+    title: "Two commands for folders"
+    question: |
+      What do these two commands do?
+
+      ```bash
+      mkdir photos
+      cd photos
+      ```
+    evaluation: |
+      Expected: the first makes a new folder with the name photos, the second
+      goes into this folder.
+      Required: (1) `mkdir` makes a folder; (2) `cd` changes into the folder.
+      Partial: exactly one of the two is right.
+      Incorrect: neither is right.
+
+  - id: vim-typing
+    title: "Vim doesn't write"
+    question: |
+      Emil opens a file with vim and starts typing, but his text doesn't
+      appear as he expects. What did he forget, and why does vim need it?
+    evaluation: |
+      Expected: he forgot to press `i` (or `A`); at first, the keys in vim are
+      commands, and only after `i` they write text.
+      Required: (1) press `i` or `A`, or switch to insert mode; (2) before
+      that, the keys are commands or have another meaning.
+      Partial: exactly one of the two aspects.
+      Incorrect: names something else, for example `chmod`.
+
+  - id: vim-save
+    title: "Save and leave"
+    question: |
+      You have finished typing in vim. Which keys do you press to save the
+      file and leave vim?
+    evaluation: |
+      Expected: Esc, then `:wq` and Enter.
+      Required: (1) Esc; (2) `:wq` (or `:x`, or `:w` and then `:q`). Enter may
+      be missing in the answer.
+      Partial: exactly one of the two aspects.
+      Incorrect: names keys that don't save the file, for example only `:q!`
+      or Ctrl+S.
+
+  - id: permission-denied
+    title: "Permission denied"
+    question: |
+      You type `./square.sh`, and the answer is `Permission denied`. What is
+      the reason, and which command helps?
+    evaluation: |
+      Expected: the file has no permission to be run yet; `chmod +x square.sh`
+      gives it.
+      Required: (1) the file is not allowed to run, or is not executable;
+      (2) `chmod +x`, with or without the file name.
+      Partial: exactly one of the two aspects. `chmod` without `+x` counts as
+      half of the answer.
+      Incorrect: gives another reason and no right command.
+
+  - id: read-a-script
+    title: "What does it do?"
+    question: |
+      What does the robot do when you run this script?
+
+      ```bash
+      #!/bin/bash
+
+      for corner in 1 2 3
+      do
+        robot drive 2
+        robot photo
+        robot turn 120
+      done
+      ```
+    evaluation: |
+      Expected: the robot drives a triangle with sides of 2 metres and takes
+      a photo at each corner, so three photos.
+      Required: (1) the steps are repeated three times; (2) the steps: drive,
+      take a photo, turn. It counts as (1) when the answer says three times,
+      three photos, or a triangle.
+      Partial: exactly one of the two aspects, for example describes the
+      steps only once.
+      Incorrect: describes something else, for example a square.
+
+  - id: script-without-llm
+    title: "Who works here?"
+    question: |
+      You type `./square.sh` into the terminal, and the robot drives a
+      square. How many tokens does the LLM need for that? Explain your
+      answer.
+    evaluation: |
+      Expected: none, because the robot runs the commands from the file, and
+      no LLM takes part.
+      Required: (1) zero or no tokens; (2) the reason: the LLM is not used,
+      or the commands are already in the script.
+      Partial: only (1), without a correct reason.
+      Incorrect: says that the LLM needs tokens for it.
+
+  - id: same-every-time
+    title: "Ten times"
+    question: |
+      You run the same script ten times. Then you start ten missions with the
+      same prompt and without a script. What difference will you see in the
+      steps of the robot?
+    evaluation: |
+      Expected: the script does the same steps every time; with the prompt
+      the LLM may choose different steps each time.
+      Required: (1) the script always does the same; (2) the LLM can do it
+      differently each time, although the prompt is the same.
+      Partial: exactly one of the two aspects.
+      Incorrect: says that both are always the same, or that the script is
+      different each time.
+
+  - id: script-not-found
+    title: "The agent can't find it"
+    question: |
+      The script `codes.sh` is in the folder `robotscripts`. Sara starts a
+      mission with the prompt "Run codes.sh", and the agent answers that
+      there is no such file. What should Sara change in her prompt, and why?
+    evaluation: |
+      Expected: she should write the folder too, for example
+      `robotscripts/codes.sh`, because the agent starts in the home folder
+      and doesn't know where the script is.
+      Required: (1) name the folder or the full path in the prompt; (2) the
+      reason: the agent looks in another folder (the home folder), or the LLM
+      doesn't know or has forgotten where the file is.
+      Partial: exactly one of the two aspects.
+      Incorrect: suggests something that doesn't help, for example `chmod`.
+
+  - id: fewer-model-calls
+    title: "One command instead of many"
+    question: |
+      A mission needs 12 drives and turns. Why does the LLM need fewer tokens
+      when it runs a script that does all of them?
+    evaluation: |
+      Expected: the LLM has to start the script only once and reads one
+      result; without the script it orders many steps, and after each one it
+      gets another request with the whole conversation.
+      Required: (1) with the script there is only one tool call, or fewer
+      requests to the LLM; (2) without it, the LLM decides about the single
+      steps, or reads the conversation again after each step.
+      Partial: exactly one of the two aspects.
+      Incorrect: gives another reason, for example that the robot drives a
+      shorter way.

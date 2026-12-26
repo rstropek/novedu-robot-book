@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-combining-cli-and-agents-night
+title: The billboard at night
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  It is night. A billboard stands at 2/9. The base is behind it: the text is on
+  the other side, which looks up on the map. The billboard is 3 metres wide.
+  Only a photo shows the text, and only when light falls on it.
+
+  The billboard holds a code word (its data) and the position of an NFC tag.
+  The tag holds a second code word and tells you what to do next.
+
+  Make the robot collect both code words, come back to the base and bring
+  them along as a JSON array in the file `data.json`:
+
+      ["first word", "second word"]
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: high
+
+# The LLM has only the tool `bash`. It controls the robot with the command `robot`.
+robot_access: [cli]
+turn_on_spot: true
+night: true
+mission_minutes: 10
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-8, -5], to: [20, 20] }
+  billboards:
+    # Rotation 180: the front looks up on the map, away from the base.
+    - { at: [2, 9], rotation: 180, text: "Data: LYNX\nNext tag: 13/5" }
+  tags:
+    A: { at: [13, 5], hidden: true, text: "Data: WILLOW; back to base" }
+
+goal:
+  - file: data.json
+    array_contains: [LYNX, WILLOW]

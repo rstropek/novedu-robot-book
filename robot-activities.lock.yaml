@@ -2,6 +2,7 @@
 # Regenerate with: novedu-cli codes sync robot-activities.yaml
 activity-codes:
   cli-enables-scripting: n0y2faxy7w
+  from-bash-to-javascript: dj5nvctg5x
   robot-cli-enables-scripting: 3hte16ffph
   robot-cli-for-the-agent: y6fkvim0p1
   robot-combining-cli-and-agents: 1tp5jibywo

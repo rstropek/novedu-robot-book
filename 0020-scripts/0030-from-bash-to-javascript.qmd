@@ -128,3 +128,10 @@ you can tell them which one they should use.
 
 ::: {.print-hints}
 :::
+
+## Check your understanding {#sec-quiz-js}
+
+This quiz has five questions about the differences between Bash and JavaScript. Answer in your
+own words.
+
+{{< quiz from-bash-to-javascript title="Switching from Bash to JavaScript" >}}

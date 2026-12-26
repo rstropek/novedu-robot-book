@@ -17,6 +17,7 @@ on:
       - '**/*.glb'            # 3D models of the robot activities
       - '**/*-quiz*.yaml'
       - '**/*-tutor*.yaml'
+      - '**/*-coding.yaml'
       - 'robot-quiz-fragments.yaml'
       - 'robot-tutor-fragments.yaml'
       - 'robot-activities.yaml'
@@ -31,6 +32,7 @@ on:
       - '**/*.glb'            # 3D models of the robot activities
       - '**/*-quiz*.yaml'
       - '**/*-tutor*.yaml'
+      - '**/*-coding.yaml'
       - 'robot-quiz-fragments.yaml'
       - 'robot-tutor-fragments.yaml'
       - 'robot-activities.yaml'

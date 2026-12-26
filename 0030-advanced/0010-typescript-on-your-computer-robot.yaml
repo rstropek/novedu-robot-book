@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-typescript-on-your-computer
+title: Two walls
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  Two long walls stand on the site. One lies horizontally on the map and the other one
+  stands vertically. The map doesn't show them, but the robot can find them with its
+  distance sensor.
+
+  Behind the walls are the NFC tags A at 5/11 and B at 18/6. Each tag holds a code.
+  Bring both codes back to the base as a JSON array in the file `codes.json`:
+
+      ["code of A", "code of B"]
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: high
+
+# The LLM has only the tool `bash`. In it, the agent has the command `robot` and can run
+# JavaScript with `node`. The students bring their own script and upload it.
+robot_access: [cli, node]
+turn_on_spot: true
+mission_minutes: 10
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-4, -4], to: [22, 18] }
+  boxes:
+    - { from: [0, 5], to: [8, 6] }
+    - { from: [12, 2], to: [13, 11] }
+  tags:
+    A: [5, 11]
+    B: [18, 6]
+
+goal:
+  - file: codes.json
+    array_contains: [$tags.A, $tags.B]

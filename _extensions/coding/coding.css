@@ -1,0 +1,23 @@
+/* Styling for {{< coding >}} callouts — HTML output only.
+   Mirrors the button in _extensions/tutor/tutor.css, but amber to match the `caution`
+   callout. */
+
+.coding-cta p {
+  margin: 0;
+}
+
+.coding-cta a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.4rem;
+  background: var(--bs-orange, #fd7e14);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.coding-cta a:hover,
+.coding-cta a:focus {
+  filter: brightness(1.08);
+  text-decoration: none;
+}

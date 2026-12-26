@@ -7,6 +7,7 @@
 #     {{< robot robot-what-is-an-agent title="What is an agent?" >}}
 #     {{< quiz what-is-an-agent title="What is an agent?" >}}
 #     {{< tutor what-are-tokens-tutor title="Your tutor for tokens" >}}
+#     {{< coding typescript-coding title="Your coding agent" >}}
 #
 # Create the codes and the lock file with:
 #
@@ -38,6 +39,9 @@ activities:
     robot-from-bash-to-javascript:
       file: 0020-scripts/0030-from-bash-to-javascript-robot.yaml
       note: "Robot book: The box with four words (0020/0030), GitHub-hosted"
+    robot-typescript:
+      file: 0030-advanced/0010-typescript-on-your-computer-robot.yaml
+      note: "Robot book: Two walls (0030/0010), GitHub-hosted"
 
   # One quiz per chapter, keyed by the chapter's name.
   quizzes:
@@ -58,3 +62,8 @@ activities:
     what-are-tokens-tutor:
       file: 0010-agents/0020-what-are-tokens-tutor.yaml
       note: "Robot book: tutor for tokens (0020), GitHub-hosted"
+
+  coding:
+    typescript-coding:
+      file: 0030-advanced/0010-typescript-on-your-computer-coding.yaml
+      note: "Robot book: coding agent for robot scripts in TypeScript (0030/0010), GitHub-hosted"

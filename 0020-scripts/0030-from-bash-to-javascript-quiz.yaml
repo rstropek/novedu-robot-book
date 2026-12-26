@@ -102,7 +102,8 @@ questions:
       Required: (1) `process.argv[2]`, with or without `Number(...)`; small
       typing mistakes don't matter; (2) the names of the program (node) and
       the script (goto.js) come before the parameters.
-      Partial: exactly one of the two aspects.
+      Partial: exactly one of the two aspects. The feedback says which one was
+      missing or wrong in the answer.
       Incorrect: names something else, for example `process.argv[1]` or `$2`,
       without a correct reason.
 
@@ -121,5 +122,6 @@ questions:
       language; (2) a fitting reason for at least one of them.
       JavaScript for A too is fine when the answer says that Bash would be
       enough or simpler there.
-      Partial: only (1), without a fitting reason.
+      Partial: only (1), without a fitting reason. The feedback says that the
+      reason was missing.
       Incorrect: takes Bash for B, or chooses the wrong way round.

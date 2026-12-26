@@ -47,6 +47,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A normal build takes about two minutes. A download that hangs must not
+    # block the next build for hours.
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -58,20 +61,36 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends librsvg2-bin
 
+      # TinyTeX with the LaTeX packages of earlier builds, so that a build does not
+      # depend on the package servers, which sometimes hang. The files in the key are
+      # the ones that can bring in a new package; the older cache is then the start.
+      - name: Restore TinyTeX
+        uses: actions/cache@v6
+        with:
+          path: ~/.TinyTeX
+          key: tinytex-1.6.40-${{ hashFiles('_quarto.yml', 'pdf-compact.tex', '_extensions/**') }}
+          restore-keys: tinytex-1.6.40-
+
       # Pin the Quarto version so CI output matches what we render locally.
-      # Bump this deliberately, not implicitly.
+      # Bump this deliberately, not implicitly, and in the cache key above too.
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.6.40
-          tinytex: true
+
+      - name: Install TinyTeX if the cache was empty
+        run: |
+          if [ ! -d ~/.TinyTeX ]; then
+            quarto install tinytex --no-prompt --log-level warning
+          fi
         # Quarto asks the GitHub API for the latest TinyTeX release. Without a
         # login that request sometimes fails with a 403 on shared runners.
         env:
           GH_TOKEN: ${{ github.token }}
 
       # One render produces both formats. Quarto pulls any missing LaTeX
-      # packages (qrcode, koma-script, ...) into TinyTeX on demand.
+      # packages (qrcode, koma-script, ...) into TinyTeX on demand, and the cache
+      # keeps them for the next build.
       - name: Render book (HTML + PDF)
         run: quarto render
 

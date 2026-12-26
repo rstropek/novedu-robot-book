@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     # A normal build takes about two minutes. A download that hangs must not
     # block the next build for hours.
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -90,9 +90,15 @@ jobs:
 
       # One render produces both formats. Quarto pulls any missing LaTeX
       # packages (qrcode, koma-script, ...) into TinyTeX on demand, and the cache
-      # keeps them for the next build.
+      # keeps them for the next build. Such a download sometimes fails or hangs, so
+      # try again: the packages that have arrived stay.
       - name: Render book (HTML + PDF)
-        run: quarto render
+        run: |
+          for try in 1 2 3; do
+            timeout 240 quarto render && exit 0
+            echo "::warning::Render attempt $try failed"
+          done
+          exit 1
 
       - name: Upload PDF
         uses: actions/upload-artifact@v7

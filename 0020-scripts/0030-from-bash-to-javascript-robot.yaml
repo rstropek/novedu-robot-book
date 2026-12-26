@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-from-bash-to-javascript
+title: The box with four words
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  It is night. A big box stands in the middle of the site, with its centre at 6/6.
+  It is 3 metres long and 3 metres wide, and its sides point up, right, down, and
+  left on the map. One word is written on each side. Only a photo shows a word,
+  and only when light falls on it.
+
+  Make the robot read all four words, come back to the base and bring the
+  words along as a JSON array in the file `words.json`:
+
+      ["first word", "second word", "third word", "fourth word"]
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: high
+
+# The LLM has only the tool `bash`. In it, the agent has the command `robot` and can run
+# JavaScript with `node`. Photos are possible only with `robot photo`.
+robot_access: [cli, node]
+turn_on_spot: true
+night: true
+mission_minutes: 10
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-4, -4], to: [16, 16] }
+  models:
+    # The words, starting at the front, which looks down on the map: TIGER, LEMON (right),
+    # PIANO (up), CLOUD (left).
+    - { src: 0030-from-bash-to-javascript-box.glb, at: [6, 6], size: [3, 3] }
+
+# The ready-made script of the chapter.
+files:
+  goto.js: |
+    import { connect } from "@novedu/robot";
+
+    // The parameters: node goto.js 4 6
+    const targetX = Number(process.argv[2]);
+    const targetY = Number(process.argv[3]);
+
+    const robot = await connect();
+
+    // Turns the robot until it looks in this direction (0 is up, 90 is right).
+    async function turnTo(direction) {
+      const heading = await robot.compass();
+      let degrees = direction - heading;
+      if (degrees > 180) degrees -= 360;
+      if (degrees < -180) degrees += 360;
+      await robot.turn(degrees);
+    }
+
+    // Where is the target, seen from here?
+    const position = await robot.gps();
+    const right = targetX - position.x;
+    const up = targetY - position.y;
+    const direction = Math.atan2(right, up) * 180 / Math.PI;
+    const distance = Math.hypot(right, up);
+
+    await turnTo(direction);
+    const drive = await robot.drive(distance);
+
+    const end = await robot.gps();
+    if (drive.result === "done") {
+      console.log(`Arrived at ${end.x}/${end.y}`);
+    } else {
+      console.log(`Something is in the way. The robot stopped at ${end.x}/${end.y}`);
+    }
+
+goal:
+  - file: words.json
+    array_contains: [TIGER, LEMON, PIANO, CLOUD]

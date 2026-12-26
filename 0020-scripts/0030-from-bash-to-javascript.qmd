@@ -1,0 +1,130 @@
+---
+title: "Switching from Bash to JavaScript"
+---
+
+You've written all your scripts for the robot in Bash. Agents aren't limited to Bash, though.
+They can also use programming languages, if the computer they work on has the right platform.
+With **Node.js**, an agent can run JavaScript, and with .NET it can run C#. The robot of this
+chapter has Node.js, so you and the agent can use JavaScript.
+
+{{< robot robot-from-bash-to-javascript title="The box with four words" >}}
+
+## Why a programming language? {#sec-js-why}
+
+Bash is made for starting commands one after the other, and it's still a good choice for that.
+It gets difficult when a script has to calculate or decide something. Do you remember the
+long line in `goto.sh` that found the angle and the distance? Bash can't do this calculation
+alone, so the script needed another program, usually `awk`.
+
+A language like JavaScript has the mathematics built in. It also works with values, while Bash
+works mostly with text. `robot gps` prints a text like `6.01,0.00`, and a Bash script has to cut
+the two numbers out of it. In JavaScript you get the position as one value, and you write
+`position.x` and `position.y`. That makes longer scripts easier to read and to change.
+
+## [1]{.mark-todo} Read the script {#sec-js-read .unnumbered}
+
+Open the activity and choose **4×** at the top right. This time the script is already on the
+robot. It's called `goto.js`, and it does the same job as `goto.sh`. Read it with
+`cat goto.js`, and look for these parts:
+
+- **`import { connect } from "@novedu/robot"`** loads a **library**. That's code that other
+  people have written for you. This library controls the robot. You find its functions behind
+  `robot.`, for example `robot.gps()` and `robot.drive()`.
+- **`process.argv[2]` and `process.argv[3]`** are the parameters. In Bash they were `$1` and
+  `$2`. Here they start at 2, because `process.argv` also holds the names of the program and
+  the script.
+- **`await`** makes the script wait until the robot has finished. Without it, the script would
+  go on while the robot is still turning.
+- **`turnTo`** is a **function**, a part of the script with its own name. You give it a direction,
+  and it turns the robot until it looks there.
+
+This is the calculation in JavaScript:
+
+```javascript
+const direction = Math.atan2(right, up) * 180 / Math.PI;
+const distance = Math.hypot(right, up);
+```
+
+`right` and `up` say how far away the target is in these two directions. The first line finds
+the angle and the second one the length of the way.
+
+## [2]{.mark-todo} Try it by hand {#sec-js-try .unnumbered}
+
+You start a JavaScript file with the command `node`. You don't need `chmod +x`, because you
+run `node`, and `node` only reads your file:
+
+```text
+robot:~$ node goto.js 6 0
+Arrived at 6/0
+robot:~$ node goto.js 6 6
+Something is in the way. The robot stopped at 6/3.9
+```
+
+The robot can't get to 6/6, because a big box stands there. `goto.js` notices that and tells
+you where the robot is now. Find the lines in the script that do this. They start with
+`if (drive.result === "done")`.
+
+## [3]{.mark-todo} Let the agent use it {#sec-js-agent .unnumbered}
+
+It's night on the site, and there is a word on every side of the box. First let the agent read
+only one of them. The robot should drive to 6/0 with your script, take a photo of the box, and
+come back to the base. Your prompt should answer these questions:
+
+- How does the agent start the script, and what do the parameters mean?
+- In which direction does the robot look when it arrives at 6/0, and where is the box?
+- What does the robot need for a photo at night?
+- What should the agent tell you at the end?
+
+The library has no function for photos, so the agent has to use the command `robot photo` for
+that. A script couldn't read the word in the photo anyway. That's a task for the LLM.
+
+Start the mission. At the end you see **Mission failed**, because the robot hasn't brought back
+all the words yet. That's fine for now. Check in the chat if the agent has found the right
+word, and if it had to try more than once.
+
+## [4]{.mark-todo} Your exercise: all four words {#sec-js-box .unnumbered}
+
+Now solve the whole mission. The robot has to read the words on all four sides of the box and
+bring them back to the base. The details are in `MISSION.md`. As in the last chapter, the book
+only asks questions, and you find the solution.
+
+![The box in a photo from the base, without the light of the robot.](images/from-bash-to-javascript-box.png){width=430 fig-alt="A photo by the robot at night. A big box stands on the site. It is completely black, so no word can be read. Behind it are dark hills, stars, and the moon."}
+
+- From which positions can the robot see the words? Draw the box and the base on paper and mark
+  the positions.
+- `goto.js` drives in a straight line. On which ways between your positions would the robot
+  bump into the box?
+- How far away should the robot stand? If it's too close, the light and the photo show only a
+  part of the word. Try this with test drives.
+- What can the script do, and what does the LLM have to do itself?
+- When should the agent save the words, and in which file?
+
+If a mission fails, look in the chat for the first photo without a readable word, or for the
+first drive that ended at the box. Then change your prompt there.
+
+::: {.hint title="The robot runs out of time or turns around in the wrong place"}
+The agent probably has to find good positions by trying. Find them yourself with test drives,
+and write them into your prompt. You can also tell the agent in which order it should visit
+them.
+:::
+
+## Look back {#sec-js-back}
+
+The script has changed its language, but the work is divided as before. JavaScript does the
+calculation and drives, and it does that in the same way every time. The LLM reads the words in
+the photos and decides if it needs another one.
+
+For a short list of commands, Bash is enough. When a script has to calculate or make many
+decisions, take a programming language. Agents can write scripts in these languages too, and
+you can tell them which one they should use.
+
+## Make it yours {#sec-js-yours}
+
+- Run `node goto.js` without parameters and read the error message. Then change the script so
+  that it explains how to use it. You can do that with vim, or let the agent do it.
+- Add a third parameter for the direction in which the robot should look at the end, for example
+  `node goto.js 6 0 0`. The function `turnTo` already does the most difficult part.
+- How few photos does your robot need to read all four words?
+
+::: {.print-hints}
+:::

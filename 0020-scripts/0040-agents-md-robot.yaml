@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/robot/robot-yaml.schema.json
+id: robot-agents-md
+title: Four words, four missions
+
+# Becomes the file MISSION.md on the robot.
+mission: |
+  Four NFC tags stand on the site: A at 3/9, B at 12/4, C at 13/13, and D at -4/13.
+  Each tag holds one word. The words never change.
+
+  The battery of the robot is small, so it can visit only one tag in each mission.
+  Collect the four words in four missions. Keep them on the robot as a JSON array in
+  the file `words.json`:
+
+      ["first word", "second word", "third word", "fourth word"]
+
+  Files stay on the robot when a mission ends. Novedu says that the mission has failed
+  until all four words are in the file.
+
+llm:
+  model: openai/gpt-6-luna
+  reasoning: high
+
+# The LLM has only the tool `bash`. In it, the agent has the command `robot` and can run
+# JavaScript with `node`. No AGENTS.md here: the students write it in this chapter.
+robot_access: [cli, node]
+turn_on_spot: true
+mission_minutes: 6
+
+# Metres. x points right, y points up, the base is at 0,0.
+world:
+  area: { from: [-7, -5], to: [17, 17] }
+  # No obstacles: this exercise is about what the agent knows. The texts are fixed, so the
+  # words of earlier missions stay valid.
+  tags:
+    A: { at: [3, 9], text: OTTER }
+    B: { at: [12, 4], text: MAPLE }
+    C: { at: [13, 13], text: COMET }
+    D: { at: [-4, 13], text: VIOLIN }
+
+# The ready-made script of the chapter.
+files:
+  goto.js: |
+    import { connect } from "@novedu/robot";
+
+    // The parameters: node goto.js 4 6
+    const targetX = Number(process.argv[2]);
+    const targetY = Number(process.argv[3]);
+
+    const robot = await connect();
+
+    // Turns the robot until it looks in this direction (0 is up, 90 is right).
+    async function turnTo(direction) {
+      const heading = await robot.compass();
+      let degrees = direction - heading;
+      if (degrees > 180) degrees -= 360;
+      if (degrees < -180) degrees += 360;
+      await robot.turn(degrees);
+    }
+
+    // Where is the target, seen from here?
+    const position = await robot.gps();
+    const right = targetX - position.x;
+    const up = targetY - position.y;
+    const direction = Math.atan2(right, up) * 180 / Math.PI;
+    const distance = Math.hypot(right, up);
+
+    await turnTo(direction);
+    const drive = await robot.drive(distance);
+
+    const end = await robot.gps();
+    if (drive.result === "done") {
+      console.log(`Arrived at ${end.x}/${end.y}`);
+    } else {
+      console.log(`Something is in the way. The robot stopped at ${end.x}/${end.y}`);
+    }
+
+goal:
+  - file: words.json
+    array_contains: [OTTER, MAPLE, COMET, VIOLIN]

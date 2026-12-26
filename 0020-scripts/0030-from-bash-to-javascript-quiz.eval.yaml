@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/evals/eval-yaml.schema.json
+# Golden-answer regression cases for the quiz "Switching from Bash to JavaScript". At least
+# one correct, one partial, one incorrect per question, plus German answers. All answers are
+# invented. Teacher-only test data; never publish as an activity.
+
+id: from-bash-to-javascript-quiz-eval
+target: ./0030-from-bash-to-javascript-quiz.yaml
+
+questions:
+  - question: calculation
+    answers:
+      - expect: correct
+        answer: |
+          javascript already has math inside, bash can't calculate angles alone
+      - expect: correct
+        answer: |
+          In JavaScript ist Mathematik schon eingebaut. Bash kann solche Rechnungen nicht selbst.
+      - expect: partial
+        answer: |
+          because javascript has Math built in
+      - expect: incorrect
+        answer: |
+          because in goto.js the LLM calculates the angle
+
+  - question: text-or-value
+    answers:
+      - expect: correct
+        answer: |
+          in bash you must cut the text at the comma and take the first part, in javascript you just write position.x
+      - expect: correct
+        answer: |
+          Bash bekommt nur Text und muss die Zahl herausschneiden, in JavaScript nimmt man position.x
+      - expect: partial
+        answer: |
+          In JavaScript I write position.x. In Bash it's the same, gps.x
+      - expect: incorrect
+        answer: |
+          both have to ask the LLM for the x
+
+  - question: start-without-permission
+    answers:
+      - expect: correct
+        answer: |
+          because I start node and node only reads the file
+      - expect: correct
+        answer: |
+          Weil node das Programm ist, das läuft. Die Datei wird nur gelesen.
+      - expect: partial
+        answer: |
+          because the file is only read and not started itself
+      - expect: incorrect
+        answer: |
+          javascript is safer than bash so you don't need a permission
+
+  - question: parameters
+    answers:
+      - expect: correct
+        answer: |
+          process.argv[2], because the first two places are node and the name of the script
+      - expect: partial
+        answer: |
+          process.argv[2]
+      - expect: partial
+        answer: |
+          process.argv[1], the number is different because node and goto.js stand before the parameters
+      - expect: incorrect
+        answer: |
+          $2 because javascript counts from 2
+
+  - question: choose-a-language
+    answers:
+      - expect: correct
+        answer: |
+          A bash because it's just commands in a row. B javascript because there is a lot to calculate
+      - expect: correct
+        answer: |
+          A: Bash, reicht für ein paar Befehle. B: C# oder JavaScript, weil man viel rechnen und entscheiden muss.
+      - expect: partial
+        answer: |
+          A bash and B javascript
+      - expect: incorrect
+        answer: |
+          A in JavaScript because it is newer, and B in Bash because Bash is better for obstacles

@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/quizzes/quiz-yaml.schema.json
+# Quiz for the book chapter "Switching from Bash to JavaScript"
+# (0020-scripts/0030-from-bash-to-javascript.qmd).
+
+id: from-bash-to-javascript-quiz
+name: "Quiz: Switching from Bash to JavaScript"
+title: "Check your understanding: Bash and JavaScript"
+description: |
+  Five short questions about the differences between Bash and a programming
+  language like JavaScript. Answer in your own words. There are no answer
+  options to pick from, and this quiz is anonymous: it's here for you, so you
+  can see what you already understand. One or two sentences are enough for
+  most answers, and answering in German is fine too.
+
+llm:
+  model: openai/gpt-6-luna
+  provider: OpenRouter
+  reasoning: medium
+
+fragment_files:
+  - id: shared
+    url: "../robot-quiz-fragments.yaml"
+instructions: |
+  {{fragment "shared.quiz_context"}}
+
+discussion:
+  instructions: |
+    {{fragment "shared.discussion_frame"
+      example="node goto.js 4 6"
+      scope="after the chapter about JavaScript of the robot book"
+      knows=(array
+        "Bash scripts with commands one after the other, and the loop `for`"
+        "`chmod +x` gives the permission to run a script, `./` means in this folder"
+        "`$1` and `$2` are the parameters of a Bash script, a variable is a name for a value"
+        "`goto.sh` needs another program, usually `awk`, to calculate the angle and the distance"
+        "agents can run JavaScript with Node.js and C# with .NET, if the computer has this platform"
+        "`node goto.js 4 6` starts a JavaScript file, `process.argv[2]` is the first parameter"
+        "`import` loads a library, `await` waits until the robot has finished, a function is a part of the script with its own name"
+        "`robot.gps()` gives a position with `position.x` and `position.y`, `Math` has the mathematics"
+        "the LLM reads photos and decides, a script does the same steps every time")
+      not_yet=(array
+        "promises and how `await` works inside"
+        "classes, types, and TypeScript"
+        "npm and installing packages"
+        "Python")}}
+
+questions:
+  - id: calculation
+    title: "The long line"
+    question: |
+      `goto.sh` needed another program, for example `awk`, to calculate the
+      angle and the distance. `goto.js` doesn't need one. Why?
+    evaluation: |
+      Expected: JavaScript has the mathematics built in (`Math`), and Bash
+      can't do such a calculation alone.
+      Required: (1) JavaScript can calculate this itself, or has the
+      mathematics built in; (2) Bash can't do it, or is not made for it.
+      The question already says that Bash needed another program, so repeating
+      only that doesn't count as (2).
+      Partial: exactly one of the two aspects.
+      Incorrect: gives another reason, for example that the LLM calculates it.
+
+  - id: text-or-value
+    title: "Where is the robot?"
+    question: |
+      A script needs only the x of the robot's position. In Bash,
+      `robot gps` prints `6.01,0.00`. In JavaScript, you write
+      `const position = await robot.gps()`. How does each script get the x?
+    evaluation: |
+      Expected: the Bash script gets a text and has to cut the first number
+      out of it; the JavaScript script writes `position.x`.
+      Required: (1) Bash: take the text apart, or cut out the part before the
+      comma, with any tool; (2) JavaScript: `position.x`, or that x is already
+      there as a value of its own.
+      Partial: exactly one of the two aspects.
+      Incorrect: neither is right.
+
+  - id: start-without-permission
+    title: "No permission needed"
+    question: |
+      Before you could run `./goto.sh`, you had to type `chmod +x goto.sh`.
+      Why does `node goto.js` work without `chmod`?
+    evaluation: |
+      Expected: you run the program `node`, and `node` only reads the file
+      `goto.js`. The file itself is not run directly.
+      Required: the program that starts is `node`, and it reads (or opens, or
+      runs) the file. "Because node runs it" is enough.
+      Partial: says that the file is only read, or is not started itself, but
+      not that `node` does it.
+      Incorrect: gives another reason, for example that JavaScript is safer,
+      or that `.js` files always have the permission.
+
+  - id: parameters
+    title: "The first parameter"
+    question: |
+      In `goto.sh`, the first parameter was `$1`. What do you write in
+      `goto.js` to get the first parameter, and why is the number a different
+      one?
+    evaluation: |
+      Expected: `process.argv[2]`, because `process.argv` also holds the names
+      of the program and the script, and they come first.
+      Required: (1) `process.argv[2]`, with or without `Number(...)`; small
+      typing mistakes don't matter; (2) the names of the program (node) and
+      the script (goto.js) come before the parameters.
+      Partial: exactly one of the two aspects.
+      Incorrect: names something else, for example `process.argv[1]` or `$2`,
+      without a correct reason.
+
+  - id: choose-a-language
+    title: "Bash or JavaScript?"
+    question: |
+      You need two scripts. Script A runs four commands, one after the other.
+      Script B measures the distance to ten obstacles, calculates where they
+      are, and decides which one is the most dangerous. Which language do you
+      take for A and for B, and why?
+    evaluation: |
+      Expected: Bash for A, because it is made for starting commands one after
+      the other; JavaScript (or another programming language) for B, because
+      it has to calculate and decide a lot.
+      Required: (1) A in Bash and B in JavaScript or another programming
+      language; (2) a fitting reason for at least one of them.
+      JavaScript for A too is fine when the answer says that Bash would be
+      enough or simpler there.
+      Partial: only (1), without a fitting reason.
+      Incorrect: takes Bash for B, or chooses the wrong way round.

@@ -26,6 +26,9 @@ book:
         - 0020-scripts/0010-cli-enables-scripting.qmd
         - 0020-scripts/0020-combining-cli-and-agents.qmd
         - 0020-scripts/0030-from-bash-to-javascript.qmd
+    - part: "For advanced students"
+      chapters:
+        - 0030-advanced/0010-typescript-on-your-computer.qmd
     - for-teachers.qmd     # always last
   page-footer:
     left: "© 2026 Rainer Stropek"

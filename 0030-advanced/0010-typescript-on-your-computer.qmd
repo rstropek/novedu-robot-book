@@ -1,0 +1,395 @@
+---
+title: "TypeScript on your own computer"
+---
+
+In the last chapter, `goto.js` drove in a straight line, and when something was in the way, it
+gave up. In this chapter, you write a better script. It brings the robot to any position on the
+map, and it drives around the walls that stand in between.
+
+This is a chapter for advanced students. You leave Novedu for a while and work on your own
+computer, with an editor, automated tests, and a coding agent that helps you. When your script
+works, you bring it to the robot and use it in a mission. You should have finished the chapter
+about JavaScript before you start, and you'll need more than one session for this one.
+
+## Why not write it in Novedu? {#sec-ts-why}
+
+The terminal in Novedu is fine for short scripts. The script of this chapter is longer, and you'll
+change it many times until it works. On your own computer, two things make that easier:
+
+- **TypeScript** is JavaScript with types. A type says what a value is, for example a number or a
+  text. So your editor knows what `robot.gps()` gives you, and it marks a mistake while you're
+  still typing.
+- **Tests** run your script with a simulated robot. It has the same size, drive, and sensors as
+  the robot in Novedu, but no map and no camera. A test drive that takes half a minute in Novedu
+  is over in less than a second.
+
+The robot itself only understands JavaScript. That's why you'll turn your TypeScript into one
+JavaScript file at the end. A tool does that for you.
+
+## [1]{.mark-todo} Install the tools {#sec-ts-install .unnumbered}
+
+You need these programs on your computer:
+
+- **Node.js**, version 22.19 or newer. Get the version marked LTS from
+  [nodejs.org](https://nodejs.org). It runs JavaScript on your computer and brings `npm`, a
+  program that installs libraries.
+- **An editor** that knows TypeScript, for example
+  [Visual Studio Code](https://code.visualstudio.com).
+- **Pi**, a coding agent for the terminal. You find the command for your operating system on
+  [pi.dev](https://pi.dev). On Windows, install [Git for Windows](https://git-scm.com) first,
+  because Pi uses the Bash that comes with it.
+
+Open a new terminal and check that all of them are there. Both commands have to print a version
+number:
+
+```bash
+node --version
+pi --version
+```
+
+## [2]{.mark-todo} Create the project {#sec-ts-project .unnumbered}
+
+A project is a folder with your code and a file `package.json`, which says what the code needs.
+Run these commands one after the other:
+
+```bash
+mkdir robot-scripts
+cd robot-scripts
+npm init -y
+npm pkg set type=module
+npm install -D @novedu/robot typescript vitest @types/node
+npm pkg set scripts.check="tsc" scripts.test="vitest run"
+npm pkg set scripts.build="robot-build src/main.ts dist/goto.js"
+```
+
+The fifth command installs four packages. `@novedu/robot` is the library that you know from the
+last chapter, together with the simulated robot. `typescript` checks your types, and `vitest` runs
+your tests. `@types/node` tells the editor about parts of Node.js such as `process.argv`. The last
+two commands give short names to the tools, so that you can write `npm test` later. While `npm`
+installs the packages, it may print warnings. Only lines with `npm error` are a problem.
+
+Open the folder in your editor. Create a file `tsconfig.json` with the settings for TypeScript:
+
+```json
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}
+```
+
+Then create a folder `src`. Your script consists of two files in this folder. The first one,
+`src/goto.ts`, holds the functions that drive the robot:
+
+```typescript
+import type { Robot } from "@novedu/robot";
+
+/** Turns the robot until it looks in this direction (0 is up, 90 is right). */
+export async function turnTo(robot: Robot, direction: number): Promise<void> {
+  let degrees = direction - (await robot.compass());
+  while (degrees > 180) degrees -= 360;
+  while (degrees < -180) degrees += 360;
+  await robot.turn(degrees);
+}
+
+/** Drives in a straight line to this position. Answers whether the robot has arrived. */
+export async function goTo(robot: Robot, x: number, y: number): Promise<boolean> {
+  const position = await robot.gps();
+  const right = x - position.x;
+  const up = y - position.y;
+  await turnTo(robot, (Math.atan2(right, up) * 180) / Math.PI);
+  const drive = await robot.drive(Math.hypot(right, up));
+  return drive.result === "done";
+}
+```
+
+You know this code from `goto.js`. New are the types after the colons. `x: number` says that `x`
+has to be a number, and `Promise<boolean>` says that you get `true` or `false` when you wait for
+the function with `await`.
+
+The second file, `src/main.ts`, reads the parameters and starts the drive:
+
+```typescript
+import { connect } from "@novedu/robot";
+import { goTo } from "./goto.js";
+
+const x = Number(process.argv[2]);
+const y = Number(process.argv[3]);
+
+const robot = await connect();
+const arrived = await goTo(robot, x, y);
+const end = await robot.gps();
+console.log(`${arrived ? "Arrived" : "Stopped"} at ${end.x}/${end.y}`);
+```
+
+The import says `goto.js`, although your file is called `goto.ts`. That's correct, because the
+name has to fit the JavaScript that runs in the end.
+
+Now see what the types do for you. Change `robot.drive` in `src/goto.ts` to `robot.dirve`. The
+editor underlines the word. The command `npm run check` finds the same mistake:
+
+```text
+src/goto.ts(17,29): error TS2551: Property 'dirve' does not exist on type 'Robot'.
+Did you mean 'drive'?
+```
+
+Correct the word and run the command again. When it prints no error, everything is fine.
+
+## [3]{.mark-todo} Write your first test {#sec-ts-test .unnumbered}
+
+You can't run `src/main.ts` on your computer, because `connect()` needs the robot in Novedu. A test
+gives `goTo` a simulated robot instead. That's the reason why `goTo` is in its own file and gets the
+robot as a parameter. Create the file `src/goto.test.ts`:
+
+```typescript
+import { simulate } from "@novedu/robot/simulator";
+import { expect, it } from "vitest";
+import { goTo } from "./goto.js";
+
+it("drives to a position", async () => {
+  const robot = await simulate({ turnOnSpot: true });
+  expect(await goTo(robot, 6, 8)).toBe(true);
+  const end = await robot.gps();
+  expect(end.x).toBeCloseTo(6, 0);
+  expect(end.y).toBeCloseTo(8, 0);
+});
+```
+
+`simulate` creates a site with a robot that can turn on the spot. After the drive, `expect` compares
+what happened with what you want. `toBeCloseTo` allows a small difference, because the robot never
+stops at exactly 6/8. Run the test:
+
+```text
+$ npm test
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+```
+
+## [4]{.mark-todo} Bring the script to the robot {#sec-ts-build .unnumbered}
+
+The robot needs one JavaScript file, and you have two TypeScript files. This command turns them
+into the file `goto.js` in the folder `dist`:
+
+```text
+$ npm run build
+dist/goto.js: 0.8 KB. Upload it to the robot.
+```
+
+Open `dist/goto.js` in your editor. It holds the code of both files, and the types are gone,
+because JavaScript doesn't know them. Never change this file by hand. The next build overwrites it.
+
+{{< robot robot-typescript title="Two walls" >}}
+
+Open the activity and choose **4×** at the top right. Click **Upload** in the terminal panel and
+choose your `dist/goto.js`. Then try to drive to the NFC tag A:
+
+```text
+robot:~$ node goto.js 5 11
+Stopped at 1.97/4.31
+robot:~$ robot distance
+0.75
+```
+
+The robot has bumped into a wall that isn't on the map. With `cat MISSION.md` you can read more
+about it. Your script is on the robot now, but it isn't good enough for this site.
+
+## [5]{.mark-todo} Connect your coding agent {#sec-ts-pi .unnumbered}
+
+The robot's agent can't help you on your own computer, but **Pi** can. Pi works like the agent that
+you know. An LLM thinks and sends tool calls, and Pi carries them out. Only the tools are
+different, because Pi has no robot. It reads and changes the files in your project, and it runs
+commands such as `npm test`.
+
+{{< coding typescript-coding title="Robot scripts in TypeScript" >}}
+
+The page shows you these steps:
+
+1. In a terminal, run `pi install npm:@novedu/pi`. This adds Novedu to Pi, and you do it only once.
+2. Go to your folder `robot-scripts` and start Pi with `pi`.
+3. Type `/login`, choose the sign-in with an account and then **Novedu**. Pi shows a link and a code.
+   Open the link, compare the code, and approve.
+4. Type `/novedu` and the code of the activity, as the page shows it.
+
+Pi can change and delete files, and it runs commands without asking you. So start it only in
+folders where it's allowed to do that.
+
+Try it with a question. Ask Pi to explain a line of `src/goto.ts` that you don't understand yet, for
+example the one with `Math.atan2`.
+
+## [6]{.mark-todo} A wall across the way {#sec-ts-across .unnumbered}
+
+Before you change the script, write down what it should be able to do. You do that with two more
+tests. Add them at the end of `src/goto.test.ts`:
+
+```typescript
+it("drives around a wall that lies across the way", async () => {
+  const robot = await simulate({
+    turnOnSpot: true,
+    boxes: [{ from: [-4, 6], to: [4, 7] }],
+  });
+  const arrived = await goTo(robot, 0, 12);
+  expect(arrived).toBe(true);
+  expect(robot.bumps).toBe(0);
+});
+
+it("drives around a wall that stands along the way", async () => {
+  const robot = await simulate({
+    turnOnSpot: true,
+    boxes: [{ from: [-0.5, 5], to: [0.5, 13] }],
+  });
+  const arrived = await goTo(robot, 0, 17);
+  expect(arrived).toBe(true);
+  expect(robot.bumps).toBe(0);
+});
+```
+
+A box goes from its lower left corner to its upper right corner. `robot.bumps` counts how often the
+robot has bumped into something, and you want 0. This is what the two sites look like:
+
+![The sites of the two tests, seen from above. The dashed line is the direct way to the target.](images/typescript-on-your-computer-walls.svg){width=460 fig-alt="Two maps. On the left, a wall lies horizontally between the robot at 0/0 and the target at 0/12. It goes from -4 to 4. On the right, a narrow wall stands vertically between the robot at 0/0 and the target at 0/17. It goes from 5 up to 13. In both maps the dashed line from the robot to the target runs into the wall."}
+
+When you run `npm test`, one test passes and two fail. That's how it should be, because the script
+can't do it yet.
+
+Now you need a plan, and it has to come from you. Pi knows the project and the library. But if you
+only write that the tests should pass, it asks you how the robot should get around the wall. Start with the wall across the way. Draw it on
+paper and move an eraser around it as your robot. These facts help you:
+
+- The robot doesn't know where the walls are. It has to find them with `robot.distance()`.
+- The sensor measures from the center of the robot, up to 5 metres. With
+  `robot.distance({ angle: -90 })` it measures to the left, and with 90 to the right.
+- The robot is 1.2 metres long and 0.7 metres wide. When it turns, its corners need space, too.
+
+Your plan should answer these questions:
+
+- How does the robot notice that a wall is ahead, and how far away should it stop?
+- In which direction does it turn then?
+- How does it know that it has reached the end of the wall? Is the whole robot past the corner at
+  this moment?
+- What does it do after that?
+
+Write your plan to Pi in a few sentences. Pi changes `src/goto.ts`, runs the tests, and tells you
+what happened. Then look at the result yourself. Run `npm test`, and read the new code. If you don't
+understand a part of it, ask Pi.
+
+## [7]{.mark-todo} A wall along the way {#sec-ts-along .unnumbered}
+
+A plan that works for the first wall often fails for the second one. This wall is narrow, so
+the robot is past the first corner quickly. But next to it is still the long side of the wall.
+
+Find out where the robot was when it gave up. Pi can tell you, or you add this line to the test,
+directly below the line with `goTo`:
+
+```typescript
+  console.log(await robot.gps());
+```
+
+Mark the position on your drawing. Then change your plan:
+
+- What does the robot see at the corner when it measures in the direction of the target?
+- What should it do when the way to the target isn't free yet?
+- How does it know that it has arrived? It never stops at exactly 0/17.
+
+Tell Pi only what should change, and why. Work in small steps, and run the tests after each one. The
+wall across the way still has to work, too.
+
+Whenever one more test passes, keep a copy of `src/goto.ts`, or make a commit if you know Git. Some
+changes make things worse. Then go back to your copy, start a new conversation with `/new`, and
+describe the step in a different way.
+
+::: {.hint title="The robot says that the way is free, but then it bumps into the wall"}
+The sensor measures along a thin line, and the robot is wider than that. How could it find out if
+there is enough space for its whole body? It can measure in more than one direction.
+:::
+
+::: {.hint title="The robot turns at the corner and thinks that the wall has already ended"}
+Look at your drawing. Right after the turn, the next side of the wall isn't beside the robot yet.
+So the sensor on this side sees nothing. What does the robot have to do first?
+:::
+
+## [8]{.mark-todo} Walls at an angle {#sec-ts-angle .unnumbered}
+
+In both tests, the robot drives straight at the wall. In a mission, it comes from all directions.
+Add one more test, with two walls and three drives:
+
+```typescript
+it("drives to positions behind two walls and back", async () => {
+  const robot = await simulate({
+    turnOnSpot: true,
+    boxes: [
+      { from: [-3, 4], to: [6, 5] },
+      { from: [10, 2], to: [11, 12] },
+    ],
+  });
+  expect(await goTo(robot, 4, 9)).toBe(true);
+  expect(await goTo(robot, 15, 7)).toBe(true);
+  expect(await goTo(robot, 0, 0)).toBe(true);
+  expect(robot.bumps).toBe(0);
+});
+```
+
+Draw this site as well. If the test fails, look at the moment when the robot meets the first wall.
+It comes at an angle. In which direction does it look after its turn, and in which direction does
+the wall run? The sides of all walls in this chapter point up, right, down, or left on the map.
+Your script may use that.
+
+Go on when `npm run check` finds no mistake and all four tests pass.
+
+## [9]{.mark-todo} Your mission: two walls {#sec-ts-mission .unnumbered}
+
+Now go back to the activity from step 4. On its site, one wall lies horizontally and one stands
+vertically, and they aren't in the same places as in your tests. Your script has never seen them.
+
+Run `npm run build`, upload the new `dist/goto.js`, and drive to both tags and back by hand:
+
+```text
+robot:~$ node goto.js 5 11
+Arrived at 5.04/11.03
+robot:~$ node goto.js 18 6
+Arrived at 18.02/5.99
+robot:~$ node goto.js 0 0
+Arrived at 0.03/0.02
+```
+
+Each measurement leaves a red dot on the map where the sensor has found something. So you can see
+the walls appear while your robot drives along them:
+
+![The map after a test drive. Your robot may take another way around the walls.](images/typescript-on-your-computer-map.png){width=330 fig-alt="The map of the activity with the base at 0/0, tag A at 5/11, and tag B at 18/6. Red dots show both long sides of a horizontal wall below A and of a vertical wall between A and B. A dashed line shows the way of the robot around both walls and back to the base."}
+
+If the robot gets stuck, don't repair the script in Novedu. Write a test with a wall in a similar
+place, and improve `src/goto.ts` until the test passes. Then build and upload again.
+
+When the drives work, let the robot's agent do the whole mission. It can't know your script, so
+your prompt has to explain it. Think about these questions:
+
+- How does the agent start the script, and what does it do about walls?
+- What does the script print, and how does the agent notice that the robot hasn't arrived?
+- In which order should the robot visit the positions, and what should the agent do at each of them?
+- When does it save the codes, and in which file?
+
+## Look back {#sec-ts-back}
+
+The agent needs only a few tool calls for this mission, because it calls your script once for each
+drive. It could also find its way around the walls without the script, but then the LLM has to
+think about each corner, and that takes many more tool calls.
+
+You've also worked with two agents. Pi helped you write the script, and the robot's agent used it.
+Both needed a plan from you. The tests and the mission showed you if the plan was good enough.
+
+## Make it yours {#sec-ts-yours}
+
+- Your robot probably always turns to the same side at a wall. How could it find out which way is
+  shorter?
+- What happens when the target itself is inside a wall? Write a test for it. The script has to end
+  and say that it hasn't arrived.
+- Write another script, for example one that finds the four corners of a wall and prints them. Copy
+  the pattern: the function goes into its own file with a test, and a small main file reads the
+  parameters.
+
+::: {.print-hints}
+:::

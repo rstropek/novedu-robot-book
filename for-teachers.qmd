@@ -37,3 +37,18 @@ there.
 | Dividing up work | decide what the model does and what a script does |
 
 : What students learn and where they practice it {tbl-colwidths="[40,60]"}
+
+## The chapter for advanced students
+
+In the last part, students write a script in TypeScript on their own computers. They need the right
+to install Node.js, an editor, and Pi there, and access to the internet. Some experience with a
+programming language helps. Plan at least two sessions, because the setup takes time.
+
+Pi is connected to a coding activity in Novedu. It writes code, but it doesn't suggest how the robot
+could get around a wall. It asks the students for their plan and turns the plan into code, also when
+the plan has a mistake. The tests then show the mistake. In Novedu you can see which students
+use the activity, but not what they write.
+
+Runs with Pi are never the same. One student may need two messages for a wall, and another one many more.
+When the code gets worse with every change, let the student go back to the last copy that
+worked and explain the plan to you before they write it to Pi again.

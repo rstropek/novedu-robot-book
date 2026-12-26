@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 535" font-family="Helvetica, Arial, sans-serif">
+<rect width="680" height="535" fill="#fff"/>
+<text x="182" y="30" font-size="19" font-weight="bold" text-anchor="middle" fill="#222222">Across the way</text>
+<rect x="50" y="50" width="264" height="451.0" fill="#fff" stroke="#c4ccd6" stroke-width="1.5"/>
+<line x1="50" x2="314" y1="457.0" y2="457.0" stroke="#e6eaef"/><text x="42" y="462.0" font-size="14" text-anchor="end" fill="#777777">0</text>
+<line x1="50" x2="314" y1="347.0" y2="347.0" stroke="#e6eaef"/><text x="42" y="352.0" font-size="14" text-anchor="end" fill="#777777">5</text>
+<line x1="50" x2="314" y1="237.0" y2="237.0" stroke="#e6eaef"/><text x="42" y="242.0" font-size="14" text-anchor="end" fill="#777777">10</text>
+<line x1="50" x2="314" y1="127.0" y2="127.0" stroke="#e6eaef"/><text x="42" y="132.0" font-size="14" text-anchor="end" fill="#777777">15</text>
+<line x1="72" x2="72" y1="50" y2="501.0" stroke="#e6eaef"/><text x="72" y="519.0" font-size="14" text-anchor="middle" fill="#777777">-5</text>
+<line x1="182" x2="182" y1="50" y2="501.0" stroke="#e6eaef"/><text x="182" y="519.0" font-size="14" text-anchor="middle" fill="#777777">0</text>
+<line x1="292" x2="292" y1="50" y2="501.0" stroke="#e6eaef"/><text x="292" y="519.0" font-size="14" text-anchor="middle" fill="#777777">5</text>
+<line x1="182" y1="457.0" x2="182" y2="193.0" stroke="#1f5fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="94" y="303.0" width="176" height="22" fill="#d98b4a" stroke="#b0711a" stroke-width="2"/>
+<circle cx="182" cy="193.0" r="8" fill="#1b7f3b"/><text x="197" y="199.0" font-size="16" fill="#222222">0/12</text>
+<rect x="174.3" y="443.79999999999995" width="15.399999999999999" height="26.4" rx="3" fill="#222222"/><text x="197" y="463.0" font-size="16" fill="#222222">robot</text>
+<text x="522" y="30" font-size="19" font-weight="bold" text-anchor="middle" fill="#222222">Along the way</text>
+<rect x="390" y="50" width="264" height="451.0" fill="#fff" stroke="#c4ccd6" stroke-width="1.5"/>
+<line x1="390" x2="654" y1="457.0" y2="457.0" stroke="#e6eaef"/><text x="382" y="462.0" font-size="14" text-anchor="end" fill="#777777">0</text>
+<line x1="390" x2="654" y1="347.0" y2="347.0" stroke="#e6eaef"/><text x="382" y="352.0" font-size="14" text-anchor="end" fill="#777777">5</text>
+<line x1="390" x2="654" y1="237.0" y2="237.0" stroke="#e6eaef"/><text x="382" y="242.0" font-size="14" text-anchor="end" fill="#777777">10</text>
+<line x1="390" x2="654" y1="127.0" y2="127.0" stroke="#e6eaef"/><text x="382" y="132.0" font-size="14" text-anchor="end" fill="#777777">15</text>
+<line x1="412" x2="412" y1="50" y2="501.0" stroke="#e6eaef"/><text x="412" y="519.0" font-size="14" text-anchor="middle" fill="#777777">-5</text>
+<line x1="522" x2="522" y1="50" y2="501.0" stroke="#e6eaef"/><text x="522" y="519.0" font-size="14" text-anchor="middle" fill="#777777">0</text>
+<line x1="632" x2="632" y1="50" y2="501.0" stroke="#e6eaef"/><text x="632" y="519.0" font-size="14" text-anchor="middle" fill="#777777">5</text>
+<line x1="522" y1="457.0" x2="522" y2="83.0" stroke="#1f5fa8" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="511.0" y="171.0" width="22.0" height="176" fill="#d98b4a" stroke="#b0711a" stroke-width="2"/>
+<circle cx="522" cy="83.0" r="8" fill="#1b7f3b"/><text x="537" y="89.0" font-size="16" fill="#222222">0/17</text>
+<rect x="514.3" y="443.79999999999995" width="15.399999999999999" height="26.4" rx="3" fill="#222222"/><text x="537" y="463.0" font-size="16" fill="#222222">robot</text>
+</svg>

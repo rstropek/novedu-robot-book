@@ -39,6 +39,28 @@ there.
 
 : What students learn and where they practice it {tbl-colwidths="[40,60]"}
 
+## Technical skills
+
+The exercises also train skills that students need outside of this book. They work with a real
+command line, and they read and change real scripts. The robot gives them a reason to do it, and
+they see on the map if a command or a script does what they wanted.
+
+| Skill | What students practice | Chapter |
+|---|---|---|
+| Command line and Bash | run commands and read their help, work with files and folders, edit with vim, write scripts with parameters | *A command line for the agent*, *Scripts for the robot*, *Combining CLI and agents* |
+| JavaScript and Node.js | read a script, use a library, work with functions and `await`, start a script with `node` | *Switching from Bash to JavaScript* |
+| TypeScript and npm | set up a project, install packages, use types, write automated tests, build a file for the robot | *TypeScript on your own computer* |
+| Working with a coding agent | connect Pi, describe a plan, check the code and the tests, go back when a change was wrong | *TypeScript on your own computer* |
+
+: Technical skills and the chapters that train them {tbl-colwidths="[22,48,30]"}
+
+Students don't need any of these skills before they start. In the first mission, they only type
+`cat` to read a file, and the book explains each new command where they need it for the first time.
+Only the chapter for advanced students expects some experience.
+
+If you teach programming or operating systems, you can use single chapters in these lessons. A
+chapter builds on the ones before it, so check first which commands your class already knows.
+
 ## The chapter for advanced students
 
 In the last part, students write a script in TypeScript on their own computers. They need the right
@@ -50,6 +72,6 @@ could get around a wall. It asks the students for their plan and turns the plan 
 the plan has a mistake. The tests then show the mistake. In Novedu you can see which students
 use the activity, but not what they write.
 
-Runs with Pi are never the same. One student may need two messages for a wall, and another one many more.
-When the code gets worse with every change, let the student go back to the last copy that
+Runs with Pi are never the same. One student may need two messages for a wall, and another one many
+more. When the code gets worse with every change, let the student go back to the last copy that
 worked and explain the plan to you before they write it to Pi again.

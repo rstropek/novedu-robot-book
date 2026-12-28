@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/htl-leo-novedu/novedu-app/refs/heads/main/activities/evals/eval-yaml.schema.json
-# Golden-answer regression cases for the quiz "What is an agent?". One correct, one
-# partial, one incorrect per question, plus one German answer. All answers are invented.
+# Golden-answer regression cases for the quiz "What is an agent?". At least one correct,
+# one partial, one incorrect per question, plus one German answer. All answers are
+# invented, except where a comment says otherwise.
 # Teacher-only test data; never publish as an activity.
 
 id: what-is-an-agent-quiz-eval
@@ -15,9 +16,16 @@ questions:
       - expect: correct
         answer: |
           Das LLM kann nur lesen und schreiben, es hat keine Kamera. Der Agent am Roboter macht das Foto und schickt es zurück.
+      # A real answer from a good student: the agent is named, its photo is implied.
+      - expect: correct
+        answer: |
+          the robot has an agent running which the llm talks to since the llm doesnt have direct access of the robot.
       - expect: partial
         answer: |
           the agent takes it
+      - expect: partial
+        answer: |
+          the llm has no direct access to the robot, so it can't take a photo
       - expect: incorrect
         answer: |
           The LLM is inside the robot, so it just switches on the camera and takes the photo itself.

@@ -55,7 +55,12 @@ questions:
       program on the robot, takes the photo and sends it back.
       Required: (1) the LLM is not on the robot, or can only read and write
       (either reason is enough); (2) the agent takes the photo.
-      Partial: exactly one of the two aspects.
+      "No direct access to the robot" is enough for (1). For (2), it is
+      enough that the answer names the agent on the robot as the one the LLM
+      talks to or works through; it need not say that the agent takes the
+      photo.
+      Partial: exactly one of the two aspects, for example no agent is
+      mentioned.
       Incorrect: says the LLM runs on the robot and uses the camera itself.
 
   - id: empty-prompt

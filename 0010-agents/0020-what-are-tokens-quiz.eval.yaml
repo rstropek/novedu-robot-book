@@ -15,6 +15,13 @@ questions:
       - expect: correct
         answer: |
           Ein Token ist ein Stück Text. Oft ist es ein Wort, manchmal aber nur ein Teil davon oder ein Punkt.
+      - expect: correct
+        answer: |
+          a token is a sequence of characters, it can be a word or only part of a word
+      # Right, except that a token is never two words.
+      - expect: partial
+        answer: |
+          it's a sequence of characters. that can be one word or two words or just a part of a word
       - expect: partial
         answer: |
           it's a small piece of text for the llm

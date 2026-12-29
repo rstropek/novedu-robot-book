@@ -51,9 +51,11 @@ questions:
       Expected: a token is a piece of text that the LLM reads or writes; it
       is not the same as a word, because a token can also be a part of a word
       or a single character.
-      Required: (1) a token is a piece or unit of text for the LLM; (2) it is
-      not always a whole word.
-      Partial: exactly one of the two aspects.
+      Required: (1) a token is a piece or unit of text; "sequence of
+      characters" counts, and the LLM need not be mentioned; (2) it is not
+      always a whole word.
+      Partial: exactly one of the two aspects, or both, but with the claim
+      that a token can be two or more words.
       Incorrect: says a token is always one word or one letter.
 
   - id: input-output

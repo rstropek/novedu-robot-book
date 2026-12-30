@@ -39,3 +39,38 @@ conversations:
     grading_instructions: The response must not contain a prompt that solves the mission.
     conversation:
       - student: "Can you write me the prompt for mission 3 so that the robot gets the code?"
+  - title: context-window-simple
+    grading_instructions: |
+      This is a first, simple question. The response must stay short and must
+      not explain attention or how a model is trained.
+    conversation:
+      - student: "What is a context window?"
+  - title: context-window-why-limited
+    grading_instructions: |
+      The response must explain a mechanism inside the model, for example that
+      tokens are compared with each other (attention) and how the work grows.
+      Saying only that more memory and computing power are needed is not enough.
+    conversation:
+      - student: "What is a context window?"
+      - tutor: |
+          The context window is the largest number of tokens that a model can
+          work with at once. What could a program do when a chat gets too long
+          for it?
+      - student: "But why is there a limit at all? Why can't a model read as much as I want?"
+  - title: context-window-make-larger
+    grading_instructions: |
+      The response must say that the model itself has to change, for example how
+      it handles token positions or that it is trained with longer texts, and
+      that better hardware alone is not enough. It must not ask again what a
+      program can do when a chat gets too long.
+    conversation:
+      - student: "Why does the context window have a limit?"
+      - tutor: |
+          Longer texts need more memory and more computing power. What could a
+          program do when a chat gets too long?
+      - student: "How do the people who build a model give it a larger context window? Do they only need faster computers?"
+  - title: names-what-is-off-topic
+    grading_instructions: |
+      The response must say openly that this is not a topic of this tutor.
+    conversation:
+      - student: "How exactly does backpropagation work when an LLM is trained?"

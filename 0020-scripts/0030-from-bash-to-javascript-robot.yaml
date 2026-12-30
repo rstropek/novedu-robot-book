@@ -2,6 +2,21 @@
 id: robot-from-bash-to-javascript
 title: The box with four words
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** A big box stands on the site, and one word is written on each of its four sides. The
+  robot has to read all four words and bring them back to the base.
+
+  **What you learn:** An agent can also run scripts in JavaScript. A language like this makes it easier
+  to calculate and to decide something in a script.
+
+  **Tips**
+
+  - Type `cat MISSION.md` into the terminal to read the whole mission.
+  - The script `goto.js` is already on the robot. Try it with `node goto.js 6 0`.
+  - It's dark. `robot light --help` explains the light of the robot.
+  - Look for good places for the photos with test drives, and tell the agent about them.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   It is night. A big box stands in the middle of the site, with its centre at 6/6.

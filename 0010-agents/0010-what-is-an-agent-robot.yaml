@@ -2,6 +2,22 @@
 id: robot-what-is-an-agent
 title: What is an agent?
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** A tag with a secret code stands on the site. Write a message that makes the robot
+  fetch the code and bring it back to the base in a file.
+
+  **What you learn:** An AI agent does only what you tell it. You find out which information it
+  needs from you, and you watch how it uses its tools.
+
+  **Tips**
+
+  - Type `cat MISSION.md` into the terminal to read the whole mission. The agent can open this
+    file too, but it doesn't know about it until you mention it.
+  - The agent can't see the map.
+  - Choose **4×** at the top right, so that the robot drives faster.
+  - If a mission fails, read what the agent did, change your message, and start again.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   An NFC tag (A) stands on the site. The map shows where.

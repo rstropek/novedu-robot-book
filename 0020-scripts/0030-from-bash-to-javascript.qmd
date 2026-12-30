@@ -68,12 +68,9 @@ you where the robot is now. Find the lines in the script that do this. They star
 
 It's night on the site, and there is a word on every side of the box. First let the agent read
 only one of them. The robot should drive to 6/0 with your script, take a photo of the box, and
-come back to the base. Your prompt should answer these questions:
-
-- How does the agent start the script, and what do the parameters mean?
-- In which direction does the robot look when it arrives at 6/0, and where is the box?
-- What does the robot need for a photo at night?
-- What should the agent tell you at the end?
+come back to the base. The agent doesn't know the script, so your prompt has to explain it. Also
+think about the moment when the robot arrives at 6/0. In which direction does it look, and where
+is the box?
 
 The library has no function for photos, so the agent has to use the command `robot photo` for
 that. A script couldn't read the word in the photo anyway. That's a task for the LLM.
@@ -85,8 +82,8 @@ word, and if it had to try more than once.
 ## [4]{.mark-todo} Your exercise: all four words {#sec-js-box .unnumbered}
 
 Now solve the whole mission. The robot has to read the words on all four sides of the box and
-bring them back to the base. The details are in `MISSION.md`. As in the last chapter, the book
-only asks questions, and you find the solution.
+bring them back to the base. The details are in `MISSION.md`. The book asks only two questions,
+and you find out yourself what else the agent has to know.
 
 ![The box in a photo from the base, without the light of the robot.](images/from-bash-to-javascript-box.png){width=430 fig-alt="A photo by the robot at night. A big box stands on the site. It is completely black, so no word can be read. Behind it are dark hills, stars, and the moon."}
 
@@ -94,13 +91,16 @@ only asks questions, and you find the solution.
   the positions.
 - `goto.js` drives in a straight line. On which ways between your positions would the robot
   bump into the box?
-- How far away should the robot stand? If it's too close, the light and the photo show only a
-  part of the word. Try this with test drives.
-- What can the script do, and what does the LLM have to do itself?
-- When should the agent save the words, and in which file?
+
+Try your positions with test drives before you write them into the prompt.
 
 If a mission fails, look in the chat for the first photo without a readable word, or for the
 first drive that ended at the box. Then change your prompt there.
+
+::: {.hint title="The photo shows only a part of the word"}
+The robot stands too close to the box. Drive to different distances by hand and take a photo with
+light at each of them, until you can read the whole word.
+:::
 
 ::: {.hint title="The robot runs out of time or turns around in the wrong place"}
 The agent probably has to find good positions by trying. Find them yourself with test drives,

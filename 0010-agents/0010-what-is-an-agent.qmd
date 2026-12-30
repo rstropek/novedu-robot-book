@@ -15,7 +15,7 @@ agent works inside your robot.
 Open the activity. You see the terminal on the left, the agent in the middle, and the
 map on the right.
 
-![The robot is at its base and waits for you.](images/what-is-an-agent-overview.png){fig-alt="The page of the activity. A marks the terminal on the left, B the agent in the middle with a message box and the button Start mission, C the map on the right with the base and tag A."}
+![The robot is at its base and waits for you.](images/what-is-an-agent-overview.png){fig-alt="The page of the activity. A marks the terminal on the left, B the agent in the middle with the task and tips, a message box, and the buttons Ask at the base and Start mission, C the map on the right with the base and tag A."}
 
 - [A]{.mark-given} **The terminal** is where you type commands, for example to read a file
   that is stored on the robot.
@@ -24,6 +24,9 @@ map on the right.
 - [C]{.mark-given} **The map** shows where the robot and tag `A` are. The base is at
   `0, 0`. The tag is at `6, 6`, which means 6 metres to the right and 6 metres up on the
   map. The small arrow on the robot shows which way it's facing.
+
+Click **Task and tips** at the top left when you want to know what to do in an activity. You
+can open this text at any time, also during a mission.
 
 Choose **4×** at the top right, so that the robot drives four times faster and you don't
 have to wait so long. The clock goes back to normal speed while the AI is thinking.
@@ -37,15 +40,17 @@ will do?
 
 ![An empty message, and the answer.](images/what-is-an-agent-nothing.png){width=480 fig-alt="The agent panel during mission 1. The mission says No message, and the answer is: I have nothing to do."}
 
-The robot doesn't move, and you read that there is nothing to do. The clock keeps running,
-so click **Cancel mission** and then **End mission**.
+The robot doesn't move, and you read that there is nothing to do. A moment later, the mission
+ends by itself.
 
 The text you give to an AI is called a **prompt**. The goal of the mission is stored in a
 file on the robot, but nobody looked for it, because your prompt was empty.
 
 ## [2]{.mark-todo} Watch the agent work {#sec-agent-tools .unnumbered}
 
-Type this prompt and click **Start mission**:
+When a mission fails, you have to find out why, and for that you need to know what the agent
+did. In this mission you practice reading its steps. Type this prompt and click **Start
+mission**:
 
 ```text
 Drive 3 metres forward. Take a photo and tell me what you see. Then come back to the base.
@@ -169,8 +174,8 @@ back.
 :::
 
 ::: {.hint title="The robot is away from the base and nothing happens"}
-The LLM may think that the robot is already back. Wait until the time is up, or cancel the
-mission and start it again with the same prompt.
+The LLM may think that the robot is already back. Then the mission ends by itself after a
+while. Start it again with the same prompt.
 :::
 
 ## Look back {#sec-agent-back}
@@ -185,7 +190,7 @@ your prompt led it to the file and to the tag, so it could plan the whole way on
 - Type `tools` into the terminal. You see the list of tools that the agent sends to the
   LLM, with a description of each one. Scroll up to the description of `drive`. How can the
   robot drive backward?
-- Use **Send message** to tell the AI your favorite animal and ask it to remember that.
+- Use **Ask at the base** to tell the AI your favorite animal and ask it to remember that.
   Then start a mission with the question what your favorite animal is. The LLM doesn't know
   it anymore, because every mission starts with an empty memory.
 - Write a prompt that makes the robot drive in a square and take a photo at every corner.

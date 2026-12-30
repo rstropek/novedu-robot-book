@@ -371,12 +371,9 @@ If the robot gets stuck, don't repair the script in Novedu. Write a test with a 
 place, and improve `src/goto.ts` until the test passes. Then build and upload again.
 
 When the drives work, let the robot's agent do the whole mission. It can't know your script, so
-you have to explain it, in your prompt or in an `AGENTS.md` on the robot. Think about these questions:
-
-- How does the agent start the script, and what does it do about walls?
-- What does the script print, and how does the agent notice that the robot hasn't arrived?
-- In which order should the robot visit the positions, and what should the agent do at each of them?
-- When does it save the codes, and in which file?
+you have to explain it, in your prompt or in an `AGENTS.md` on the robot. Make your own list of what
+the agent has to know. What should it do, for example, when the script says that the robot hasn't
+arrived?
 
 ## Look back {#sec-ts-back}
 

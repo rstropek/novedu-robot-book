@@ -24,6 +24,14 @@ The introduction only explains what students need for their first mission. They 
 everything else in the exercise where they need it for the first time. In the first
 exercise, a single well-written message is enough. Each later exercise adds one new idea.
 
+The first exercises list the questions that a good message has to answer. The later ones list
+fewer, because students should learn to find out for themselves what the agent can't know.
+If somebody gets stuck, let them read their message aloud as if they had never seen the
+activity. That often shows what is missing.
+
+Every activity has a button **Task and tips**. It shows the task, what students learn, and a few
+tips, so you can also use the activities without this book. The agent never gets this text.
+
 In this book, "agent" means the program on the robot. The large language model (LLM) is
 separate: it runs in a data center, makes the decisions, and controls the agent with tool
 calls. Many students know the word "agent" only from movies, so the first chapter starts

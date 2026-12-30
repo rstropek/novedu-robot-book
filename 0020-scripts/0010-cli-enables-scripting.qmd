@@ -6,8 +6,12 @@ aliases:
 
 In the chapter *A command line for the agent*, you typed one command, waited for the robot,
 and typed the next one. You can also write all the commands into a file and run them
-together. Such a file is called a **script**. In this chapter you write one yourself, and
-then the agent writes one that solves a whole mission.
+together. Such a file is called a **script**.
+
+A script helps the agent too. Without one, the LLM has to decide about every drive and every
+turn, and each decision costs tokens. With a script, it needs one tool call for the whole way.
+In this chapter you write a script yourself, and then the agent writes one that solves a whole
+mission.
 
 {{< robot robot-cli-enables-scripting title="Scripts for the robot" >}}
 
@@ -137,7 +141,7 @@ with three equal sides. Your prompt should answer these questions:
 - What's the name of the new file? `square.sh` should stay as it is.
 - What should the robot do?
 
-Click **Send message** this time, not **Start mission**. The agent can work with files at the
+Click **Ask at the base** this time, not **Start mission**. The agent can work with files at the
 base, but it can drive only during a mission. That's why you run the script yourself.
 
 Before you do that, read it with `cat triangle.sh` and compare it with `square.sh`. Which
@@ -150,10 +154,15 @@ know what to do.
 Now type `cd` to go back to the home folder, and read `MISSION.md`. Three tags stand on the
 corners of a square, and your robot already knows how to drive this square.
 
+You could start the mission now with a prompt and no script, and it would probably work. But
+then the LLM has to decide during the mission what comes next, again and again. Sometimes it
+even writes a script of its own that nobody has tested. If you prepare the script at the base,
+you can test it first, and you know what the robot will do.
+
 Ask the agent for a script `codes.sh` in the folder `robotscripts` that solves the mission.
 Tell it which file describes the mission and which of your scripts it can start with. Also
 ask for a script that is as short and simple as possible, because then you can read it more
-easily and there's less that can go wrong. Use **Send message** again.
+easily and there's less that can go wrong. Use **Ask at the base** again.
 
 Test the script before you start the mission:
 
@@ -225,7 +234,9 @@ they run scripts that people have prepared for them.
   script turns the robot by 120 degrees. Walk along a triangle on the floor, and watch how far
   you have to turn at each corner. Can you explain the 120 degrees?
 - Solve the mission without a script. Write a prompt with the positions of the three tags, and
-  compare the number of tool calls with your mission from this chapter.
+  compare the number of tool calls with your mission from this chapter. Read the tool calls,
+  too. Does the LLM put several commands into one of them, or does it even write a script of its
+  own? Why could that be a good idea?
 - Write a script `look.sh` with vim that takes a photo in all four directions without moving
   the robot. The option `--angle` of `robot photo` helps you.
 

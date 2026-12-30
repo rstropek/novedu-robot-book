@@ -21,9 +21,10 @@ the robot around yourself to try something out.
 ## Start a mission {#sec-intro-mission}
 
 When you start a mission, the agent works alone. You can watch it, but you can't send it
-another message until the mission is over. A mission ends when the robot is back at its
-base or when the time is up. Novedu then checks whether the robot brought back the right
-files.
+another message until the mission is over. When the robot is back at its base, Novedu checks
+whether it brought back the right files. If the time runs out before that, the mission has
+failed, even if the files are already right. The mission also ends when the agent has nothing
+more to do.
 
 ![A mission in progress. The student's message is at the top, the agent's work is below it, and the map shows where the robot is.](images/mission.png){fig-alt="Two panels. On the left, the agent's log with the message of the student, the tool call drive with 14 metres, and a photo of the space capsule. On the right, a map with the base, the path of the robot, and three tags named A, B, and C."}
 

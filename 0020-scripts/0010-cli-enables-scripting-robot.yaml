@@ -2,6 +2,23 @@
 id: robot-cli-enables-scripting
 title: Scripts for the robot
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** The robot has to read three tags and bring their codes back to the base. Prepare a
+  script that does the whole way, test it, and then let the agent run it on a mission.
+
+  **What you learn:** Without a script, the LLM decides about every drive and every turn, and each
+  decision costs tokens. With a script, it needs one tool call. You can also test a script before
+  the mission.
+
+  **Tips**
+
+  - Type `cat MISSION.md` into the terminal to read where the tags are.
+  - Write the script yourself with `vim`, or click **Ask at the base** and let the agent write it.
+  - `chmod +x` gives a script the permission to run.
+  - When the mission starts, the agent forgets your conversation. Your message has to tell it which
+    script it should run.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   Three NFC tags (A, B, and C) stand on the corners of a square. The

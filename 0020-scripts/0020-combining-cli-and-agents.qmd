@@ -54,10 +54,9 @@ other commands. In `robot drive 6`, the 6 is a parameter too.
 
 The new script has to calculate in which direction the target is and how far away it is. This
 needs some mathematics, and an LLM can write that for you. Ask the agent for the script
-`goto.sh` and use **Send message**. Your prompt should answer these questions:
+`goto.sh` and use **Ask at the base**. Before you write the prompt, think about what the agent
+can't know. You've asked for a script before, so here are only the two questions that are new:
 
-- Which script should it start with, and in which folder is it?
-- Which parameters does the new script get, and in which order?
 - Where can the robot be when the script starts? Your own script works only when the robot
   stands at the base and looks up. During the mission, the robot will also start at a tag.
 - How long and how difficult may the script be? You want to read it in the next step.
@@ -109,15 +108,14 @@ error into your message if there is one. Then ask for a correction and test agai
 
 Now the agent can use your script. The prompt for this mission is different from the ones you
 wrote before. You can't list the places, so you have to describe what the robot should do at
-every tag, no matter where the tag is. Answer these questions in your prompt:
+every tag, no matter where the tag is. These two questions help you:
 
-- Which script should the agent use for driving? In which folder is it, and what are its
-  parameters?
-- Where is the first tag?
-- What should the agent do at each tag?
-- How does it know that the trail is over?
-- What should it write into `data.json`, and when? Before the robot drives back is a good
-  moment, because the mission can end as soon as the robot is at the base.
+- What should the agent do at each tag, and how does it know that the trail is over?
+- When should it write `data.json`? Before the robot drives back is a good moment, because the
+  mission can end as soon as the robot is at the base.
+
+Then read your prompt again as if you had never seen this activity. What else does the agent
+have to know?
 
 Start the mission. The map still doesn't show the two hidden tags, but it draws the way of the
 robot, so you can see where they are.
@@ -127,6 +125,11 @@ robot, so you can see where they are.
 Read in the agent panel what the tags said. The first one gives a position, but the second one
 describes the way in words. The LLM had to work out the position before it could run your
 script.
+
+::: {.hint title="The agent doesn't use the script, or it searches for the first tag"}
+At the start of a mission, the agent knows only your prompt. It can't use a script if it doesn't
+know the folder and the parameters, and it doesn't see tag A on your map.
+:::
 
 ::: {.hint title="The agent says that it saved the words, but the mission failed"}
 Look at the last command that wrote into `data.json`, and check the file with
@@ -152,7 +155,7 @@ every time into a script, and let the LLM decide when to run it and with which p
 
 ## [7]{.mark-todo} Your exercise: the billboard at night {#sec-combine-night .unnumbered}
 
-You solve the last mission of this chapter on your own. The book asks a few questions, but it
+You solve the last mission of this chapter on your own. The book asks two questions, but it
 doesn't tell you the solution.
 
 {{< robot robot-combining-cli-and-agents-night title="The billboard at night" >}}
@@ -180,11 +183,10 @@ Think about these questions before you write your prompt:
 
 - `goto.sh` drives in a straight line. What does it know about the billboard?
 - Which parts of the mission can the script do, and where does the LLM have to look and decide?
-- What does the robot need for a photo with a text that you can read?
 
-Use test drives to find the answers, because you can drive to the billboard and take photos by
-hand. If a mission fails, look in the chat for the first step that went wrong, and change your
-prompt there.
+Use test drives to find out what else your prompt needs. You can drive to the billboard by hand
+and take photos until you can read the text. If a mission fails, look in the chat for the first
+step that went wrong, and change your prompt there.
 
 ## Make it yours {#sec-combine-yours}
 

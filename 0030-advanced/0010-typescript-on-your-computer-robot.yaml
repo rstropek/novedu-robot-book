@@ -2,6 +2,21 @@
 id: robot-typescript-on-your-computer
 title: Two walls
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** Two tags stand behind walls that the map doesn't show. Bring a script to the robot
+  that finds its way around the walls, and let the agent fetch both codes with it.
+
+  **What you learn:** The agent could look for a way around each wall by itself, but that takes many tool
+  calls. A good script does it in one. You write and test this script on your own computer.
+
+  **Tips**
+
+  - Type `cat MISSION.md` into the terminal to read the whole mission.
+  - Bring your script to the robot with **Upload**, and test it by hand first.
+  - Every measurement of `robot distance` leaves a dot on the map, so you can see where the walls are.
+  - The agent doesn't know your script. Explain it in your message or in a file `AGENTS.md`.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   Two long walls stand on the site. One lies horizontally on the map and the other one

@@ -2,6 +2,21 @@
 id: robot-combining-cli-and-agents
 title: Follow the trail
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** The map shows only the first of three tags. Each tag says where the robot should go
+  next. Follow the trail and bring back the word of every tag.
+
+  **What you learn:** A script always drives in the same way, but it can't understand what a tag says.
+  An LLM can. You combine the two, so that each of them does what it's good at.
+
+  **Tips**
+
+  - Type `cat MISSION.md` into the terminal to read the whole mission.
+  - Prepare a script that drives to any position, for example `./goto.sh 4 6`, and test it by hand.
+  - The tags tell the way only on a mission. On a test drive, they answer with a test code.
+  - You can't list the places in your message, because you don't know them yet.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   Three NFC tags form a trail. The map shows only the first one, tag A at 4/6.

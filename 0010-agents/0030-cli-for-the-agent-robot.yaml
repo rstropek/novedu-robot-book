@@ -5,6 +5,21 @@ title: A command line for the agent
 # The same mission and the same site as in 0010-what-is-an-agent-robot.yaml, so that the
 # students can compare how the agent works.
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** Fetch the secret code from tag A and bring it back to the base in a file. The agent
+  on this robot has no tools for driving. It types commands, and you can type the same ones.
+
+  **What you learn:** With a command line, one tool call can hold several commands. So the LLM
+  doesn't have to think again after every small step.
+
+  **Tips**
+
+  - Type `robot` into the terminal to see all commands. `robot drive --help` explains one of them.
+  - Drive to the tag yourself before you start a mission. On such a test drive, the tag answers
+    only with a test code.
+  - `cat MISSION.md` shows the whole mission.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   An NFC tag (A) stands on the site. The map shows where.

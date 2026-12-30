@@ -2,6 +2,21 @@
 id: robot-combining-cli-and-agents-night
 title: The billboard at night
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** It's night, and a billboard shows its text only to the side that looks away from the
+  base. Send the robot there, let it read the text, and follow what it says.
+
+  **What you learn:** You decide which part of a mission a script can do, and where the LLM has to look
+  and think.
+
+  **Tips**
+
+  - Type `cat MISSION.md` into the terminal to read the whole mission.
+  - `robot light --help` explains the light of the robot.
+  - Drive to the billboard by hand and take photos before you start a mission.
+  - If you have a script from another activity, you can bring it here with **Upload**.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   It is night. A billboard stands at 2/9. The base is behind it: the text is on

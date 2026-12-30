@@ -3,9 +3,12 @@ title: "AGENTS.md: instructions for every mission"
 ---
 
 In the last chapters, you explained `goto.sh` or `goto.js` to the agent in every prompt, because
-the agent forgets everything when a mission starts. In this chapter, you write such explanations
-into a file with the name `AGENTS.md`. The agent gets this file automatically in every mission, so
-your prompts can become very short.
+the agent forgets everything when a mission starts. With a file named `AGENTS.md`, you write such
+an explanation only once. The agent gets this file automatically in every mission, so your prompts
+can become very short.
+
+In this chapter the robot needs four missions to collect four words. Without the file, you would
+have to explain the same things four times.
 
 {{< robot robot-agents-md title="Four words, four missions" >}}
 
@@ -17,12 +20,8 @@ to collect all words. They belong in the file `words.json`. Read the details wit
 `cat MISSION.md`, and look at the files with `ls`. The script `goto.js` from the last chapter is
 already there.
 
-Start with tag A. Your prompt should answer these questions:
-
-- Where is the tag, and how does the agent drive there?
-- What should it do at the tag?
-- In which file should it save the word, and in which format?
-- Where is the base?
+Start with tag A. This time, the book gives you no questions for your prompt. Make a list of what
+the agent can't know, and write your prompt from it. You'll need the list again for `AGENTS.md`.
 
 At the end you see **Mission failed**, because three words are still missing. That's fine. Type
 `cat words.json` and check that the word is in the file.
@@ -35,6 +34,11 @@ Look into the file again. Are both words there? If only the second word is left,
 written a new file over the old one. It couldn't know that the old word was important, because your
 prompt didn't say it. Improve the prompt, and repeat the missions until you have both words.
 
+::: {.hint title="The word isn't in words.json"}
+Read in the chat where the agent had to guess. Does your prompt say where the tag is, how
+`goto.js` works, and how the word should be saved?
+:::
+
 ## [2]{.mark-todo} Try a short prompt {#sec-agents-short .unnumbered}
 
 Compare your two prompts. Most of the text is the same, and only the tag and its position are
@@ -46,13 +50,15 @@ Fetch the word of tag C at 13/13.
 
 Read in the chat what the agent does. It doesn't know your script, so it tries to find out how the
 robot works. It may even read the word. But it doesn't know that the word belongs in
-`words.json`. Check the file when the mission is over. If the robot doesn't come back, cancel the
-mission.
+`words.json`. Check the file when the mission is over. If the robot doesn't come back, the mission
+ends by itself after a while.
 
 ## [3]{.mark-todo} Write your AGENTS.md {#sec-agents-write .unnumbered}
 
-Now give the agent the missing part in a file. Make sure that you're in the home folder, and create
-the file with vim. The name has to be written exactly like this, with capital letters:
+You explained the script and `words.json` in two prompts, and in the third one the explanation was
+missing. Now write it into a file, so that you never have to type it again. Make sure that you're in
+the home folder, and create the file with vim. The name has to be written exactly like this, with
+capital letters:
 
 ```bash
 vim AGENTS.md
@@ -66,7 +72,8 @@ You don't have to tell the agent about this file. The program on the robot looks
 text to the LLM, together with your prompt. That's different from `MISSION.md`, which nobody reads
 until you mention it. Many coding agents for programmers look for a file with this name, too.
 
-Test the file at the base before you start a mission. Write this message and click **Send message**:
+Test the file at the base before you start a mission. Write this message and click **Ask at
+the base**:
 
 ```text
 How do you drive to a position, and what do you do with the word of a tag?
@@ -101,8 +108,8 @@ Watch the map at the end of the mission. This is a mission to tag C with the sam
 ![The agent says that it has returned to the base. The map shows where the robot really is.](images/agents-md-wrong-base.png){fig-alt="On the left, the agent panel. The agent ran node goto.js 6 0, the script answered Arrived at 6.03/-0.01, and the agent writes that it added the word to words.json and returned to the base. On the right, the map. The robot stands at 6/0, outside the base."}
 
 The agent reports that everything went well. It drove to the place that your file calls the base, so
-it can't notice the mistake. You can see it, because the mission doesn't end. Click **Cancel mission**
-and then **End mission**.
+it can't notice the mistake. You can see it on the map. After a while, the mission ends by itself, and
+Novedu says that the robot stopped away from the base.
 
 In a real project, nobody writes such a mistake on purpose. It happens when something changes and
 nobody updates the file. A script gets a new name, or the results move to another folder. So when
@@ -121,12 +128,10 @@ rm words.json
 
 Then improve `AGENTS.md` until the robot collects all four words in four missions, and you don't write
 a single message. You only click **Start mission** four times. As always, the book doesn't tell you
-the solution, but these questions help you:
+the solution, but these two questions help you:
 
 - What is the task of the agent when it gets no message?
-- Where does it find the positions of the tags?
 - It doesn't remember the last mission. How can it find out which tag comes next?
-- What should it do when all four words are there?
 
 You've solved the exercise when the fourth mission ends with a green box.
 

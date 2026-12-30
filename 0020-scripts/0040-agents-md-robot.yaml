@@ -2,6 +2,24 @@
 id: robot-agents-md
 title: Four words, four missions
 
+# For the students only, behind "Task and tips". The agent never gets it.
+description: |
+  **Your task:** The robot has to collect four words, but it can visit only one tag in each mission. So
+  you need four missions.
+
+  **What you learn:** The agent forgets everything between two missions, and you would have to explain
+  the same things four times. If you write them into a file with the name `AGENTS.md`, the agent gets
+  them in every mission, and your messages can be very short.
+
+  **Tips**
+
+  - Type `cat MISSION.md` into the terminal to read the whole mission.
+  - Start with a complete message for the first tag. Then you know what belongs in the file.
+  - Create the file with `vim AGENTS.md`. Click **Ask at the base** and ask the agent what it
+    knows now.
+  - Novedu says that a mission has failed until all four words are there. `cat words.json` shows you
+    what you have.
+
 # Becomes the file MISSION.md on the robot.
 mission: |
   Four NFC tags stand on the site: A at 3/9, B at 12/4, C at 13/13, and D at -4/13.

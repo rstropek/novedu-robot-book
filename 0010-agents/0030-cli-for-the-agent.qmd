@@ -4,8 +4,10 @@ title: "A command line for the agent"
 
 In the chapter *What is an agent?*, the agent had a tool for each part of the robot, for
 example `drive` for the wheels and `photo` for the camera. In this chapter you get the same
-robot and the same mission, but these tools are gone. The LLM can still solve the mission,
-and to see how, you control the robot yourself first.
+robot and the same mission, but these tools are gone. The agent types commands instead, just
+like you in the terminal. That helps because one tool call can hold several commands, so the
+LLM doesn't have to think again after every small step. To see how it works, you control the
+robot yourself first.
 
 {{< robot robot-cli-for-the-agent title="A command line for the agent" >}}
 
